@@ -157,6 +157,12 @@ synthetic inputs, including incomplete accumulation windows. Recompute
 coverage with frozen B, decide the budget and record the rule before
 adapter training. Keep all model selection independent of the holdout.
 
+The [synthetic GPU verification](docs/WEIGHTED_LOSS.md) passed for both
+weighting rules with 8, 9 and 14 replies. A candidate custom accumulation
+loop would distribute all replies across nearly equal windows. Verify
+that loop with the chosen optimizer before adopting any rule. The latest
+memory readings were below the planned pilot headroom.
+
 - Expand training examples under the [teacher-only contract](training/README.md).
   Compare token spans on synthetic edge cases and at least 30 real training
   examples, including repeated text, Unicode and multi-turn histories.

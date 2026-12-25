@@ -10,15 +10,20 @@ model often agreed with wrong work. A separate safety check flagged
 encouragement of bullying. [Human review](docs/REVIEW.md) is paused.
 We [checked step-by-step hints](prompts/README.md#helping-a-student-connect-quantities)
 on invented problems and verified training batches offline. Prompt selection
-remains open. [Teacher-only scoring checks](docs/TEACHER_TARGETS.md)
+remains open. The 154-group holdout from the
+[MathDial split](docs/DATA.md) remains sealed.
+
+**Training preparation.** [Teacher-only scoring checks](docs/TEACHER_TARGETS.md)
 passed without updating the model. A [training dialogue audit](docs/DIALOGUE_FINDINGS.md)
 found that the proposed 512-token limit skips many questions asking students
 to explain how quantities relate. A [training data preview](docs/CURATION_FINDINGS.md)
 showed that skipping broad openings and bare greetings would leave 96 of
 722 training problem groups without a first reply. We kept the original
 conversations. A [comparison of five weighting rules](docs/BALANCE_FINDINGS.md)
-supports testing equal weight per problem group. The 154-group holdout from the
-[MathDial split](docs/DATA.md) remains sealed.
+supports testing equal weight per problem group. The [synthetic GPU check](docs/WEIGHTED_LOSS.md)
+verified this calculation, including uneven final batches. Available memory
+was below the [proposed pilot target](docs/ENVIRONMENT.md#first-pilot-budget).
+Training has not started.
 
 | Arm | Shared 4-bit Qwen3-4B | Specialized system prompt |
 | --- | --- | --- |

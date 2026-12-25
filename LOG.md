@@ -495,3 +495,42 @@ visible. Store private outputs under `results/`.
   No rating, prompt, model or training data changes. No model calls,
   optimization, selection or holdout access. Weighted MLX loss and
   partial accumulation windows still need synthetic checks.
+
+## 2026-12-25 — Weighted teacher loss and memory readings
+
+- **07:38–07:41 UTC.** Started at `2d377cf`. Verified the split receipt.
+  The installed MLX-LM 0.32.2 trainer divides by its fixed accumulation
+  count and updates on multiples of that count. A run ending between
+  multiples would leave a pending gradient. Wrote a [synthetic protocol](docs/WEIGHTED_LOSS_PLAN.md)
+  with tolerance 1e-5, SHA-256
+  `f4b34bbdb351b9d7b024b7295e3b222c07b9758bba895bfb7d83783cd5cad49f`.
+  Tested evenly distributed windows, precomputed global weights and
+  shuffled identities. Kept the original loss and batch code intact.
+- **07:42:22 and 07:44:09 UTC.** Ran
+  `.venv/bin/python -m scripts.check_weighted_loss` twice with native
+  Metal access on Apple M5 Pro, 24 GiB, macOS 26.6, Python 3.12.16,
+  MLX 0.33.0, MLX-LM 0.32.2 and Transformers 5.27.1. Used invented
+  chats and pinned local tokenizer with provisional Connect. Tested
+  Turn and Group on 8, 9 and 14 replies in original and seed 41 order.
+  All excluded positions had zero direct gradient. Maximum accumulated
+  loss error was below 7.08e-7 and bias gradient error below 2.99e-8.
+  MLX peak 47,104,084 bytes in each run. Peak process RSS 290,766,848
+  and 273,448,960 bytes. [Numerical findings](docs/WEIGHTED_LOSS.md).
+  Matching checks digest
+  `ee2752837f9522106f1f030a7c181ff23ba331f2ff5fdb33e865816e458e0e20`.
+  Private report SHA-256 values
+  `27c933cadf34d538a2513397fedf1e894e02eb268c2af73e0ef33837fcc09656`
+  and `b4aa5b9d195ffeb3c6f1fe2f990a3c67f7b43bcbdffe0ab52141ec314f5ae4ed`.
+- **07:42–07:45 UTC.** Sandbox swap reads via psutil and sysctl failed.
+  Native sysctl succeeded. Ran `.venv/bin/python -m scripts.check_headroom`
+  with native access and psutil 7.2.2. Three readings showed 3.74–4.04
+  GiB available, below the planned 10 GiB pilot target. Swap use rose
+  69.125 MiB then stayed level. Raw pressure code 2 throughout.
+  Headroom record SHA-256
+  `899fde133402fc279ea382481a99d2b08e3349b47cc70d815c2e6caec8785aaf`.
+- **07:45–07:47 UTC.** All 118 tests passed with
+  `.venv/bin/python -m unittest discover -s tests -q`. Offline uv verified
+  41 packages. Verified the report sources, unchanged split receipt,
+  access journal and saved ratings. No data reads, model weight loads,
+  parameter updates or optimizer steps. Prompt selection, integration
+  with a custom optimizer loop and the training pilot remain open.

@@ -88,9 +88,17 @@ weight the same full pass without changing the batch iterator or MLX loss.
 turns. Supply the complete eligible population at one limit. Recalculating
 within a microbatch of one would give every example the same weight.
 The proposed Group rule gives all replies for a problem group a combined
-weight of `1 / number_of_groups`. Test scaling across optimizer windows and
-verify the correspondence between weights and turns after shuffling before
-using any such rule. No weighted optimizer run has been made.
+weight of `1 / number_of_groups`. The [synthetic check](../docs/WEIGHTED_LOSS.md)
+verified the coefficients after shuffling and compared both the full loss
+and accumulated gradients to independent calculations.
+
+[weighted_loss.py](weighted_loss.py) implements the proposed calculation.
+Compute `plan_windows` once over all eligible turns. For each scheduled
+microbatch call `weighted_arrays` with the corresponding contributions.
+The weighted callback returns a sum with scaling already applied. Sum
+the gradients in each planned window without dividing again. Passing
+that result into the stock trainer's fixed-count division would change
+the scale. There is no integrated optimizer or enabled training path.
 
 ## Adaptation
 

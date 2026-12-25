@@ -28,9 +28,19 @@ for this path. Phase 1 uses local files and the standard library test runner.
 `scripts/check_gpu.py` reports bytes. Divide by 2³⁰ for GiB. The available
 estimate comes from `psutil.virtual_memory()` and varies with other processes.
 The Metal working-set recommendation is neither reserved nor currently free.
-The sandbox blocked direct swap statistics. No swap baseline was verified.
-Use Activity Monitor memory pressure and the change in swap during a future pilot.
-Record fresh readings before and after each run.
+The sandbox blocked direct swap statistics. In a native macOS session,
+run `.venv/bin/python -m scripts.check_headroom` for three read-only
+observations two seconds apart. The [script](../scripts/check_headroom.py)
+records the raw kernel pressure code, available memory and swap use
+under `results/phase4/headroom/`. Confirm pressure in Activity Monitor.
+Record fresh readings before, during and after a future pilot.
+
+On 2026-12-25 at 07:45 UTC, after the [synthetic checks](WEIGHTED_LOSS.md),
+the available estimate ranged from 3.74 to 4.04 GiB. Swap use rose from
+15.21 to 15.28 GiB, then held steady. The raw pressure code was 2 at all
+three observations. These are system-wide readings over four seconds.
+They cannot attribute memory use to a particular process or predict a
+training peak. The available estimate was below the proposed pilot target.
 
 The sandbox also hid the GPU. Both GPU scripts passed in a native session
 with device access. A failed Metal import in a restricted session warrants
@@ -45,7 +55,9 @@ mask checks in the roadmap. Four billion weights at four bits need about
 1.86 GiB for the packed values alone. Scales, biases, other tensors, activations,
 the large vocabulary logits, optimizer and Metal allocations add to this.
 Conversion from the [8.06 GB original snapshot](https://huggingface.co/Qwen/Qwen3-4B/tree/main)
-has its own transient memory cost. No 4B memory figure has been measured here.
+had its own transient memory cost. Reuse the verified conversion. The
+[earlier forward check](TEACHER_TARGETS.md#numerical-checks-on-the-mac)
+did not measure training memory.
 
 Aim for **at least 10 GiB available** and green memory pressure before a pilot.
 Close heavy workloads first. Monitor conversion separately. Begin at 512 tokens,
