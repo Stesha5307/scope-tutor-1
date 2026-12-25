@@ -62,9 +62,9 @@ def generate(model, tokenizer, ids, seed, limit):
     }
 
 
-def summary(responses):
+def summary(responses, conditions):
     result = {}
-    for label in prompts():
+    for label in conditions:
         subset = [r for r in responses if r["condition"] == label]
         result[label] = {
             "calls": len(subset),
@@ -77,18 +77,18 @@ def summary(responses):
     return result
 
 
-def main():
+def run(out_dir, audit_file, audit, planned, conditions, render_ids, *, show_results=True):
     os.environ.update(HF_HUB_OFFLINE="1", HF_HUB_DISABLE_TELEMETRY="1")
     os.umask(0o077)
-    if RUN.exists():
+    if out_dir.exists():
         raise FileExistsError("preserving the previous run")
-    audit = json.loads((BASE / "input-audit.json").read_bytes())
     checkpoint = verify_conversion()
+    lock = json.loads((ROOT / "configs/qwen.lock.json").read_bytes())
+    if checkpoint["sha256"] != lock["phase3_conversion_sha256"]:
+        raise ValueError("different Phase 3 conversion")
     for name, sha in audit["tokenizer"].items():
         if checkpoint["sha256"][name] != sha:
             raise ValueError("tokenizer differs from the audit")
-    planned = planned_cases(audit)
-    conditions = prompts()
     host = snapshot()
     import mlx.core as mx
     from mlx_lm import load
@@ -105,30 +105,30 @@ def main():
         raise ValueError("unexpected stop policy or chat template")
     fixture = {"question": "How many dots are in two rows of four?",
                "student_work": "I added two and four and got six."}
-    synthetic_ids = prompt_ids(tokenizer, fixture, conditions["hint"])
+    synthetic_ids = render_ids(tokenizer, fixture, conditions["hint"])
     repeats = [generate(model, tokenizer, synthetic_ids, 101, 16) for _ in range(2)]
     if repeats[0]["output_digest"] != repeats[1]["output_digest"]:
         raise RuntimeError("fixed-seed synthetic replay failed")
     lengths = {name: len(tokenizer.encode(value, add_special_tokens=False)) if value else 0
                for name, value in conditions.items()}
     manifest = {
-        "host": host, "protocol": protocol(), "sampler": {
+        "host": host, "protocol": audit["protocol"], "sampler": {
             k: POLICY[k] for k in ("temperature", "top_p", "top_k", "min_p", "max_tokens")
         }, "system_tokens": lengths, "stop_ids": sorted(stops),
         "seed_replay": repeats[0]["output_digest"], "load_seconds": load_time,
         "runner": checksum(ROOT / "scripts/run_prompt_pilot.py"),
         "conversion": checksum(CONVERTED.parent / "conversion.json"),
-        "dependencies": checksum(ROOT / "uv.lock"), "audit": checksum(BASE / "input-audit.json"),
+        "dependencies": checksum(ROOT / "uv.lock"), "audit": checksum(audit_file),
     }
-    RUN.mkdir()
-    (RUN / "manifest.json").write_bytes(encode(manifest))
+    out_dir.mkdir()
+    (out_dir / "manifest.json").write_bytes(encode(manifest))
     print(f"Template, stopping and seed replay passed. Running {len(planned)} groups.", flush=True)
     responses = []
-    with (RUN / "responses.jsonl").open("xb") as out:
+    with (out_dir / "responses.jsonl").open("xb") as out:
         for ordinal, (n, row, seed) in enumerate(planned, 1):
             order = sorted(conditions, key=lambda name: key(PILOT["seed"], "order", n, name))
             for name in order:
-                ids = prompt_ids(tokenizer, row, conditions[name])
+                ids = render_ids(tokenizer, row, conditions[name])
                 record = {"case": n, "record_id": row["record_id"], "condition": name}
                 try:
                     record.update(generate(model, tokenizer, ids, seed, POLICY["max_tokens"]))
@@ -140,12 +140,19 @@ def main():
                 responses.append(record)
             print(f"Completed {ordinal}/{len(planned)} groups", flush=True)
     result = {
-        "utc_end": datetime.now(timezone.utc).isoformat(), "conditions": summary(responses),
+        "utc_end": datetime.now(timezone.utc).isoformat(), "conditions": summary(responses, conditions),
         "peak_rss_bytes_macos": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
-        "responses_sha256": checksum(RUN / "responses.jsonl"),
+        "responses_sha256": checksum(out_dir / "responses.jsonl"),
     }
-    (RUN / "summary.json").write_bytes(encode(result))
-    print(json.dumps(result, indent=2))
+    (out_dir / "summary.json").write_bytes(encode(result))
+    if show_results:
+        print(json.dumps(result, indent=2))
+
+
+def main():
+    path = BASE / "input-audit.json"
+    audit = json.loads(path.read_bytes())
+    run(RUN, path, audit, planned_cases(audit), prompts(), prompt_ids)
 
 
 if __name__ == "__main__":

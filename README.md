@@ -4,11 +4,12 @@ HQScope is testing whether fine-tuning Qwen3-4B on MathDial improves the next
 tutor response to a student working on a held-out math problem. This is a local
 research project independent of Polya.
 
-**Phase 3 in progress.** Qwen3-4B runs on the local Mac. A first
-[practice comparison](docs/PROMPT_PILOT.md) produced 72 replies on 24
-problems. Most replies reached the output limit. Independent human review and
-prompt selection remain open. No fine-tuning has run. The 154-group holdout
-from the [MathDial split](docs/DATA.md) remains sealed.
+**Phase 3 in progress.** Qwen3-4B runs on the local Mac. In a
+[short-reply check](docs/SHORT_STUDY.md), all 100 replies finished, but the
+model often agreed with wrong work. A separate safety check flagged
+encouragement of bullying. [Independent review](docs/REVIEW.md) and prompt
+selection remain open. No fine-tuning has run. The 154-group holdout from the
+[MathDial split](docs/DATA.md) remains sealed.
 
 | Arm | Shared 4-bit Qwen3-4B | Specialized system prompt |
 | --- | --- | --- |
@@ -68,8 +69,9 @@ follow the [data setup instructions](docs/DATA.md#reproduce-in-an-empty-data-wor
   the disabled pilot. This file is a design record, separate from MLX-LM CLI input.
 - [Machine and software](docs/ENVIRONMENT.md) explain the memory budget and limits.
 - [Sources and licensing](docs/SOURCES.md) record the upstream evidence and obligations.
-- [Practice comparison](docs/PROMPT_PILOT.md) covers model setup, inputs, provisional
-  findings and offline scoring. Reviewer files live under `results/phase3/review/`.
+- [First practice comparison](docs/PROMPT_PILOT.md) covers the model setup
+  and why the reply length needed attention. [Fresh practice](docs/SHORT_STUDY.md)
+  covers completion, math, guidance, disclosure and synthetic safety checks.
 - [Training](training/README.md), [prompt selection](prompts/README.md) and
   [evaluation](evaluation/README.md) describe the proposed protocol.
 - [Journal](LOG.md) records observations in time order. Use the
@@ -81,5 +83,5 @@ Local-only directories hold raw inputs in `data/raw/`, derived examples in
 in `checkpoints/` and per-run outputs in `results/`. Keep approved summaries in
 the journal. Do not put test files beside MLX-LM training files.
 
-**Next milestone** — settle a fair response length policy, calibrate independent
-reviewers and choose prompt B using development data only.
+**Next milestone** — two people independently [review 30 short replies](docs/REVIEW.md).
+Check their agreement and investigate the safety flags before choosing prompt B.

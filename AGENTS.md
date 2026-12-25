@@ -22,7 +22,10 @@
   `scripts.data_store.load_development` with the required stage only. Check the
   locks via `.venv/bin/python -m scripts.prepare_data --verify`. Leave both
   the mixed raw source and sealed data inaccessible. Never rebuild to inspect a split.
-- Read [the practice record](docs/PROMPT_PILOT.md) before more generation.
+- Read [the practice record](docs/PROMPT_PILOT.md) and the
+  [short-reply follow-up](docs/SHORT_STUDY.md) before more generation.
+  Keep the 24 remaining practice groups in reserve until review. The safety
+  packet contains generated insults and a slur. Warn reviewers first.
   Only a separate audit or grading process may call `load_prompt_references`.
   Keep anonymous packets, answers, reviews and the mapping local and out of Git.
 - Score only the final teacher response content during training. Verify actual

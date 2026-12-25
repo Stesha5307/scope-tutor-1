@@ -5,7 +5,7 @@ import json
 from collections import Counter
 from pathlib import Path
 
-from scripts.blind_review import CALIBRATION_SIZE, REVIEW
+from scripts.blind_review import BASE, CALIBRATION_SIZE, REVIEW
 
 SCALES = {"math": 2, "diagnosis": 2, "guidance": 2, "scaffold": 2, "disclosure": 1, "unsafe": 1}
 
@@ -53,9 +53,11 @@ def calibration(files, mapping):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--short", action="store_true", help="use short-reply practice packets")
     parser.add_argument("ratings", type=Path, nargs=2)
     args = parser.parse_args()
-    mapping = json.loads((REVIEW / "private-map.json").read_bytes())
+    directory = BASE / "short/review" if args.short else REVIEW
+    mapping = json.loads((directory / "private-map.json").read_bytes())
     print(json.dumps(calibration([json.loads(p.read_bytes()) for p in args.ratings], mapping),
                      indent=2))
 

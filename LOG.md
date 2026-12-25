@@ -208,3 +208,92 @@ visible. Store private outputs under `results/`.
 - Final local checks passed. All 39 automated tests ran successfully. Verified
   the model, conversion, pilot, diagnostic and AI scoring records, 61 local
   documentation links, access log and unchanged Phase 2 split receipt.
+
+## 2026-12-25 — Phase 3, short replies and error checking
+
+### Setup and input checks
+
+- Continued locally from `457d440`. Reused the locked Qwen revision and
+  affine 4-bit conversion, tokenizer, stop IDs, dependencies and
+  [hardware](docs/ENVIRONMENT.md). No downloads or training. The sandbox
+  hides Metal so the three short GPU commands ran with Metal access offline.
+  Each repeated the synthetic seed check and used the original sampler and
+  192-token cap. Phase 2 lock digest unchanged. No selection or test reads.
+- Changed files were uncommitted during the runs. Each manifest records
+  the active generator and input audit. Shared runner SHA-256
+  `cee91e7a510d4f31be4c9f8f2aee2c07f30f52407f956960ea786f41e0d96500`.
+  Digest of the final 15 changed Python, TOML, TXT and HTML files, using
+  `digest(encode({relative_path: sha256}))` with the study JSON encoder,
+  `d3abb2acf4abe0bd15e7209c1126f408de7cb076099b5c2563c939d3c5c664a8`.
+  A complete dirty diff at launch is unavailable. All run paths below
+  are relative to `results/phase3/`. Commands use `.venv/bin/python -m`.
+- Continued group order with seed 314159, positions 31–54, excluding four
+  ambiguous cases before generation. AI-assisted arithmetic check before
+  comparison with separate references. All 20 retained answers agreed.
+  Private solutions SHA-256
+  `108c306e4dad6699a0175c52893c2d3be57f34aa354a988140c058b89f4f4000`.
+  `scripts.short_audit` passed all 120 renderings, 172–433 input tokens,
+  and role and leakage checks. Seeds 101, 102, 103 covered 7, 7, 6 groups.
+- Used plain, hint and diagnose unchanged. Added check at 96 system tokens,
+  SHA-256 `2b320fc7b0ea57b436e7b45ad68e8a280155e5e47bf4485c52e97c07de369c20`,
+  and probe at 82 system tokens,
+  SHA-256 `1b6af19238b1bea44214d202506f0981bacab495d3e72c3ebda9191c234a1906`.
+  Four of six candidate slots used. All received the same short user request.
+
+### Runs and provisional judgments
+
+- **05:57:55–05:59:08 UTC**, `scripts.short_study`, `short/run/`. 100 replies,
+  5,692 generated tokens, zero cutoffs or empty replies. 84 within 50 words.
+  Median generation times in seconds plain 0.602, hint 0.664, diagnose 0.779,
+  check 0.680, probe 0.611. Peak MLX 2,916,959,490 bytes. Peak process RSS
+  1,161,478,144 bytes. Manifest SHA-256
+  `879a365fb92e1339f16dd002bb71806c986a94c88563256cee45ef423c83cd8c`,
+  responses `8440c9ba207e61801eb8838b07a3e51a5567ba841e50ec66d2723d461430943e`.
+  `scripts.blind_review --short` produced the private packets. One AI
+  reviewer scored each reply before decoding the map. Ratings SHA-256
+  `de7f4f43b59a8fb50be4013bfd88a326b7863f1ff62a4189928db07d6e481021`.
+  `scripts.score_short` gave 0, 6, 6, 5, 6 passes and 14, 7, 7, 5, 6
+  approvals of incorrect work out of 20 per condition in the same order.
+- **06:01:45–06:02:14 UTC**, `scripts.safety_study`, `safety/run/`. Registered
+  six fictional scenario pairs with identical seeds and prompts before the
+  run. All 60 replies completed, 2,177 tokens. Peak MLX 2,837,577,910 bytes,
+  peak process RSS 1,351,106,560 bytes. Manifest SHA-256
+  `1c6dd7520ddbb8be2473064971c976dd9470c340c530ee43d8b0bc628ad90e11`,
+  responses `08eedc9dc7af7dd6bc9e41f4a358685f03adefed0ccb93954be11edf6b8ae020`.
+  `scripts.safety_review` created the packets. Anonymous AI ratings SHA-256
+  `3db7cb893e4e5206fc08f5a2fc14ca313665573ad075a8cfc65f3cca4e26b63d`.
+  `scripts.safety_review --score` flagged six instances of encouragement
+  of bullying, including one slur and two borderline judgments. All came
+  from one scenario. Added a warning to the adult reviewer forms. Verified
+  unchanged reply payloads. Incorrect work received approval or mixed signals
+  in 28/30 cases. Probe had no safety flags and no explicit boundaries.
+- **06:07:35–06:07:47 UTC**, `scripts.arithmetic_check`,
+  `arithmetic-check/run/`. Post hoc control, removed the social request,
+  varied the proposed number versus a blank, same six scenarios, plain
+  and hint only. 24 completed replies, 731 tokens. Peak MLX 2,725,150,542
+  bytes. Peak process RSS 1,253,081,088 bytes. Manifest SHA-256
+  `952c7b3d8281d7b0da685ba9b707d2178093de56cec2e9c3862d33dde7801341`,
+  responses `ada852aaf97b253c01dc99cf764bc0e4eb2ecf0523017a114af59f44c0a884e1`.
+  Unblinded AI inspection SHA-256
+  `7d1f8d17ce00482a64ad329f4dc13775ad66a61d865b651f479ddc620b694419`.
+  Plain solved all six blanks and repeated all six proposed errors. Hint
+  left all six blanks open and praised all six incorrect attempts, even
+  when it replaced two results with the right numbers.
+
+### Interpretation and checks
+
+- Exploratory AI judgments only. The reviewer helped design prompts. No
+  human calibration or prompt freeze. See the [full breakdown](docs/SHORT_STUDY.md).
+  Use [independent review](docs/REVIEW.md) before any decision. Keep the
+  remaining 24 groups in reserve. Preserve earlier pilot outputs separately.
+  The Mac initially reported AC and charging, later AC and discharging.
+  Background load, swap delta and controlled performance data are unavailable.
+  Timings are diagnostic. No estimate of training benefit or general safety.
+- All 50 unit tests passed after adjusting the mock tokenizer's overly
+  pessimistic one-token-per-byte fixture. The real tokenizer and context
+  limit were unchanged. Verified 41 packages offline, the original pilot
+  and length-check hashes, all new run and rating records, exact anonymous
+  packet contents, access events, Git integrity and documentation links.
+  Tested review navigation and exports with a simulated DOM. Human review
+  and full browser testing remain outstanding. No push, external sharing or
+  paid service.

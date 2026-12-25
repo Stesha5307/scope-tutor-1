@@ -4,9 +4,10 @@ For unseen problem groups, does adding a QLoRA adapter trained on
 MathDial improve Qwen3-4B's next tutoring response beyond a carefully developed,
 frozen prompt?
 
-**Phase 3 in progress.** The initial development pilot exposed a response-length
-problem. No claim about fine-tuning is possible yet. Freeze a dated local
-protocol before testing.
+**Phase 3 in progress.** Short replies completed on fresh practice cases.
+False approval of incorrect work and safety flags need independent review.
+No claim about fine-tuning is possible yet. Freeze a dated local protocol
+before testing.
 
 ## What the comparison identifies
 
@@ -86,8 +87,19 @@ loader refuses to open sealed paths. Lock the manifests.
 
 Verified the real checkpoint and local conversion. Audited 30 practice cases
 and generated replies for 24 eligible problems under all three conditions.
-See [the pilot record](docs/PROMPT_PILOT.md). Keep the initial prompts
-provisional until the length policy and human calibration are resolved.
+See [the pilot record](docs/PROMPT_PILOT.md). On 20 fresh eligible groups,
+five conditions produced 100 complete [short replies](docs/SHORT_STUDY.md).
+Four of six candidate slots have been used. Twenty-four prompt-development
+groups remain unscreened. Preserve them until calibration and safety review
+inform the remaining development plan.
+
+Use [independent review](docs/REVIEW.md) on the short replies. Retain the
+earlier long-reply packets separately. A two-sentence request limits the
+estimand to short replies and could constrain the model's reasoning. Decide
+whether to retain it before freezing B. Include matched correct submissions
+as a separate diagnostic of indiscriminate correction. Track endorsement of
+incorrect work even when a response also supplies a corrected number.
+Keep the first-response primary endpoint restricted to diagnosable mistakes.
 
 - After authorization for large weights, verify the source revision and file
   digests, convert once locally and retain the conversion command and checksums.

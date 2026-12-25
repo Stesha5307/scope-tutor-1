@@ -7,6 +7,12 @@ also includes the baseline with no system prompt. No winner is frozen.
 Keep candidate files in plain UTF-8, record their hashes and scores in the
 journal and exclude dataset text and answers.
 
+The [fresh short-reply comparison](../docs/SHORT_STUDY.md) added
+[check](check.txt) at 96 system tokens and [probe](probe.txt) at 82.
+That uses four of six candidate slots. Plain has no system message. Never
+pool scores across different user instructions. None has cleared independent
+[safety review](../docs/SAFETY_PRACTICE.md) yet.
+
 Use the same user message in every arm. Present the problem and visible
 student attempt with neutral labels and a common request such as “Can you check
 my work?” This makes the need for feedback clear even in the baseline. Render

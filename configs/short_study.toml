@@ -1,0 +1,11 @@
+# One-based positions in the original group ordering. No replacements.
+first = 31
+last = 54
+ambiguous = [34, 36, 40, 47]
+additional_prompts = ["check", "probe"]
+
+[completion]
+max_fraction_capped = 0.05
+max_capped_per_condition = 1
+max_empty = 0
+word_target = 50
