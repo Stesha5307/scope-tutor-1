@@ -97,6 +97,12 @@ candidate asks students to identify the quantities, explain relationships
 and combine them, one step at a time. A [scripted follow-up](docs/STEP_CHECK.md)
 checks this behavior separately from the first-response primary analysis.
 
+The [paired practice analysis](docs/PROMPT_COMPARISON.md) found that Hint
+and Probe each passed six of the same 20 problems, with two passes in
+common. Prioritize checking Probe's mathematical reliability on invented
+matched correct and incorrect submissions. Retain all earlier candidates
+and reserve the sixth slot. No prompt is eligible for a freeze yet.
+
 Use [independent review](docs/REVIEW.md) on the short replies. Retain the
 earlier long-reply packets separately. A two-sentence request limits the
 estimand to short replies and could constrain the model's reasoning. Decide

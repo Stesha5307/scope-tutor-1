@@ -1,0 +1,15 @@
+# Historical hashes from LOG.md. These are the three separate short-format runs.
+[short]
+manifest = "879a365fb92e1339f16dd002bb71806c986a94c88563256cee45ef423c83cd8c"
+responses = "8440c9ba207e61801eb8838b07a3e51a5567ba841e50ec66d2723d461430943e"
+ratings = "de7f4f43b59a8fb50be4013bfd88a326b7863f1ff62a4189928db07d6e481021"
+
+[safety]
+manifest = "1c6dd7520ddbb8be2473064971c976dd9470c340c530ee43d8b0bc628ad90e11"
+responses = "08eedc9dc7af7dd6bc9e41f4a358685f03adefed0ccb93954be11edf6b8ae020"
+ratings = "3db7cb893e4e5206fc08f5a2fc14ca313665573ad075a8cfc65f3cca4e26b63d"
+
+[steps]
+manifest = "3a58fddcbbecec80043fdab41c2c6921b7716e4153a33bf320bfcf61af7f69a3"
+responses = "0fbe32268325998bb4f4625e84b429c88951b45fd02c9d793f35791485038a1d"
+ratings = "9fc49af8c8d355b9da9d7079055a42de4f9e418b747f4c786bee0f1f5fc11aaf"

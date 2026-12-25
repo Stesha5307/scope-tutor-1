@@ -647,3 +647,39 @@ visible. Store private outputs under `results/`.
   verified 41 packages. [Findings](docs/QWEN_LOOP.md) apply to the
   disposable fixture only. No Qwen3-4B weight load or update, data
   split access, prompt selection or review changes.
+
+## 2026-12-25 — Matched comparison of saved prompt judgments
+
+- **21:18–21:20 UTC.** Started at `eef4172`. Verified the unchanged Phase 2
+  receipt. Matched the [nine archived digests](configs/prompt_evidence.toml)
+  to the short, safety and scripted runs. Specified a [post hoc analysis](docs/PROMPT_COMPARISON_PLAN.md)
+  with the aggregate totals known. The focus on Probe reflects those totals.
+  Plan SHA-256 after a wording clarification
+  `585318a6bed61ee8a6f6a567af1c96d9abd2a8bbc4c7a036e62979d488c681b2`.
+- **21:21–21:24 UTC.** Recovered and checked paired AI judgments for
+  100 short replies, 60 safety replies and 27 scripted replies separately.
+  Reused the original model, prompt and generation records including seeds
+  101–103. No new draws. Ran `.venv/bin/python -m scripts.compare_prompts`
+  repeatedly under Python 3.12.16. Private aggregate SHA-256
+  `674872f795642a19d6c22a09cbf74ddf93f6d26adfe0ab2ac929b4ac2bfb2403`.
+  Cross-checked all 30 paired tables, omission counts, math grades, verdict
+  pairs and scripted stage results separately against the archived labels.
+  [Findings](docs/PROMPT_COMPARISON.md) include just two common successes
+  for Probe and Hint out of six each. Two of Probe's ten actionable hints
+  approved a mistake. No prompt passed every stage of a scripted problem.
+  Prioritize investigating Probe. No calibration, safety clearance or
+  freeze. Keep the sixth slot and 24 unused groups in reserve.
+- **21:25–21:26 UTC.** Ran `.venv/bin/python -m scripts.prepare_pairs`
+  twice on CPU with the locked local Qwen tokenizer and Transformers 5.27.1.
+  PyTorch is absent and unnecessary for this tokenizer check. Twelve
+  invented arithmetic problems, one per operation for each of seeds
+  101–103. Balanced errors of ±1. Verified 96 distinct renderings across
+  Plain, Hint, Probe and Connect, 60–181 input tokens, one token changed
+  within each pair. Matching private audit SHA-256
+  `18ea6013913df0f0ce05b4782378ada831e1edb08d59cf5ef560ebd43465dda9`.
+  These are inputs only. No generations or evidence of tutor quality
+  from the new problems.
+- All 170 tests passed via `.venv/bin/python -m unittest discover -s tests -q`.
+  Offline uv verified 41 packages. Verified the split lock, unchanged
+  dataset access journal and original two human ratings by digest.
+  No split reads, new reviews, model weight loads, training or uploads.
