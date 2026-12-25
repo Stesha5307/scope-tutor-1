@@ -25,9 +25,11 @@ verified this calculation, including uneven final batches. A [four-step
 optimizer rehearsal](docs/TOY_UPDATES.md) passed twice on an invented layer
 after enabling full float32 matrix calculations. The default failed the
 accuracy check. The [resource pilot preview](docs/RESOURCE_PILOT.md)
-verified 32 teacher replies across 32 training problems. The live memory
-check stopped below the proposed 10 GiB starting target. Qwen fine-tuning
-remains disabled.
+verified 32 teacher replies across 32 training problems. A [two-layer
+Qwen3 rehearsal](docs/QWEN_LOOP.md) tested the guarded loop, including
+an interrupted update and an exact adapter reload. A separate live
+memory check stopped below the proposed 10 GiB starting target.
+Qwen3-4B fine-tuning remains disabled.
 
 | Arm | Shared 4-bit Qwen3-4B | Specialized system prompt |
 | --- | --- | --- |

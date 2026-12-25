@@ -170,7 +170,10 @@ Phase 4 exit criterion. Memory readings were below the planned headroom.
 The [resource pilot preview](docs/RESOURCE_PILOT.md) verified a deterministic
 32-example workload, spanning 282–512 tokens with the provisional prompt.
 The controller passed simulated stop tests. Live memory readings blocked
-entry. The real driver, frozen prompt and authorized Qwen pilot remain
+entry. A [small Qwen3 rehearsal](docs/QWEN_LOOP.md) connected the
+driver to a two-layer random model. The injected stop and final reload
+passed in one invocation. A repeat across fresh processes is outstanding.
+The verified 4B factory, frozen prompt and authorized real pilot remain
 open. Use the [pilot protocol](docs/RESOURCE_PILOT_PLAN.md) and record
 any revisions before starting. Do not use this deliberately length-ordered
 workload for model selection or general throughput estimates.

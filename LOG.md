@@ -611,3 +611,39 @@ visible. Store private outputs under `results/`.
   that only simulated operations exercise the controller. No Qwen
   weight loads, optimizer updates, prompt decisions or validation and
   holdout reads. The real pilot remains disabled.
+
+## 2026-12-25 — Guarded two-layer Qwen3 rehearsal
+
+- **20:58–21:01 UTC.** Started at `d2413fd`. Verified the unchanged
+  split receipt and defined the [integration test](docs/QWEN_LOOP_PLAN.md)
+  before execution. Plan SHA-256
+  `c80863cb62f1e92471c015f8156747ff74f58554304dd82a675312771ef48ad7`.
+  Shared the controller with a separate fixed layout for the two-layer
+  fixture, retaining the 4B checks. Versioned the workload preview
+  output to preserve the original source receipt. No real training
+  examples were reread or exported.
+- **21:14:17–21:14:18 UTC.** Ran
+  `.venv/bin/python -m scripts.check_qwen_loop` on native Metal, M5 Pro
+  24 GiB, macOS 26.6, Python 3.12.16, MLX 0.33.0, MLX-LM 0.32.2 and
+  Transformers 5.27.1. Seed 41, TF32 disabled, random 4-bit Qwen3,
+  rank 8, 7,168 trainable values. Used 32 invented problems with
+  318 teacher tokens. Both cases matched through reply 12. An injected
+  critical pressure event stopped one case there, after one update
+  with no save. The other finished four updates, preserved 54 base
+  tensors and reloaded the adapter with zero fixed-prefix score error.
+  Real MLX peak 29,567,804 bytes, process RSS peak 256,425,984 bytes,
+  available estimate 6.41 GiB. Host readings inside the fixture
+  controller were simulated. Real 4B admission remains separate.
+  Checks digest
+  `7aca0e5f5c9f5e84d3a88f999640ca2e52280a31810ba1eeec4796cbcf5ac5a4`.
+  Private report SHA-256
+  `e8da298548b34cfa0d60007366a182786ca49ec6470ab701a45cd6c648dc55e9`.
+- **21:14–21:16 UTC.** The user declined the second GPU invocation.
+  Cross-process repetition remains unverified. Verified 21 project
+  hashes, four installed source hashes, the unchanged dataset access
+  journal and human score digest. All temporary adapter files were
+  removed. All 157 offline tests passed with
+  `.venv/bin/python -m unittest discover -s tests -q`. Offline uv
+  verified 41 packages. [Findings](docs/QWEN_LOOP.md) apply to the
+  disposable fixture only. No Qwen3-4B weight load or update, data
+  split access, prompt selection or review changes.

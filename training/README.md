@@ -70,7 +70,8 @@ padding and exact decoded teacher text against the original turn.
 
 Both covered 722 problem groups and all 1,561 first replies. The larger
 batch exercises padding on CPU only. The proposed training microbatch
-remains one. GPU training memory and optimizer behavior remain unmeasured.
+remains one. GPU training memory and optimizer behavior on the 4B model
+remain unmeasured.
 
 The [dialogue audit](../docs/DIALOGUE_FINDINGS.md) measures which kinds of
 teacher invitations survive those limits. [Opening flags](opening_flags.py)
@@ -99,7 +100,7 @@ The weighted callback returns a sum with scaling already applied. Sum
 the gradients in each planned window without dividing again. Passing
 that result into the stock trainer's fixed-count division would change
 the scale. A [simulation](../docs/TOY_UPDATES.md) used this callback with
-AdamW on a single disposable layer. The Qwen training path stays disabled.
+AdamW on a single disposable layer. The Qwen3-4B training path stays disabled.
 
 For the simulation we pinned AdamW betas to 0.9 and 0.999, epsilon to
 1e-8 and bias correction to false. The default matrix precision on this
@@ -117,7 +118,9 @@ this sample. Do not pass this subset to the full-pass weighting function,
 which expects the opening of every conversation.
 
 [pilot_guard.py](pilot_guard.py) accepts a driver with four callbacks.
-Only the [tests](../tests/test_pilot_guard.py) supply one today.
+[qwen_driver.py](qwen_driver.py) implements these for MLX Qwen3. The
+[fixture](../docs/QWEN_LOOP.md) supplies a fresh local random model and
+simulated host readings. The 4B training launcher remains disabled.
 
 - `load()` verifies identities and returns trainable tensor count,
   trainable parameter count and frozen tensor count.

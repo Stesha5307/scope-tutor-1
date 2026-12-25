@@ -62,11 +62,10 @@ rising swap, bad gradients, incorrect teacher counts, invalid optimizer
 state, changed frozen weights and reload errors.
 
 The [controller](../training/pilot_guard.py) checks resources between
-operations. It cannot interrupt an allocation already in progress. It
-expects a driver that synchronizes MLX before returning metrics. Only
-test doubles are connected. There is no production or Qwen training
-launcher. Neither the simulations nor the measured entry block made
-a Qwen update. No model throughput or training peak has been observed.
+operations. It cannot interrupt an allocation already in progress. The
+[driver rehearsal](QWEN_LOOP.md) later tested a disposable transformer
+with simulated host readings. There is no Qwen3-4B training launcher.
+The full model's training throughput and peak remain unmeasured.
 
 ## Repeat locally
 
@@ -81,11 +80,14 @@ The [memory command](../scripts/pilot_readiness.py) needs native access
 to the macOS counters. Exit code 2 means the entry check stopped, including
 when a counter was unavailable. Exit code 0 means only that the fresh
 readings passed. Neither code authorizes or launches training. Reports
-stay under `results/phase4/resource-preview-v1/` and
-`results/phase4/pilot-readiness/`.
+stay under `results/phase4/resource-preview-v2/` and
+`results/phase4/pilot-readiness/`. The original v1 report is preserved.
+The preview checks that all fields outside the source manifest match
+v1 when that report exists. The version changed when the controller
+was shared with the two-layer fixture.
 
 Before real updates, finish the paused prompt review and freeze B, repeat
 the workload and mask checks with that prompt, and decide the training
-policy. Connect a dedicated Qwen driver with failure logging, cleanup
-and reload checks. Obtain authorization for the bounded pilot and take
+policy. Connect the verified local 4B factory, live counters and a
+persistent failure log. Obtain authorization for the bounded pilot and take
 fresh readings immediately before loading. Keep the holdout closed.

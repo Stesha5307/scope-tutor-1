@@ -102,6 +102,16 @@ class Guard:
 
 
 def run_guarded(turns, driver, guard):
+    """The 4B pilot requires the original verified layout."""
+    _run(turns, driver, guard, (32, 655360, 904))
+
+
+def run_tiny_fixture(turns, driver, guard):
+    """Only for the disposable two-layer Qwen3 exercise."""
+    _run(turns, driver, guard, (8, 7168, 54))
+
+
+def _run(turns, driver, guard, expected):
     """Run the bounded sequence on a supplied driver. No built-in model or training CLI.
 
     Driver operations must synchronize before returning. A raised exception always
@@ -116,7 +126,7 @@ def run_guarded(turns, driver, guard):
         raise PilotStop("invalid workload")
     guard.enter()
     counts = driver.load()
-    if counts != (32, 655360, 904) or any(type(n) is not int for n in counts):
+    if counts != expected or any(type(n) is not int for n in counts):
         raise PilotStop("unexpected adapter or frozen tensor counts")
     guard.check("loaded")
     for turn in turns:

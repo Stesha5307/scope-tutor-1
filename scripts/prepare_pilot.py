@@ -19,7 +19,7 @@ from training.examples import render, teacher_chats
 from training.pilot_guard import PEAK_LIMIT, RELOAD_TOLERANCE, TARGET
 from training.pilot_workload import choose
 
-OUT = BASE / "resource-preview-v1"
+OUT = BASE / "resource-preview-v2"
 PILOT = STUDY["pilot"]
 
 
@@ -103,6 +103,11 @@ def main():
         "reload_tolerance": RELOAD_TOLERANCE,
         "sources": {p: checksum(ROOT / p) for p in sorted(sources)},
     }
+    previous = BASE / "resource-preview-v1" / "summary.json"
+    if previous.exists():
+        prior = json.loads(previous.read_bytes())
+        if any(report[k] != prior[k] for k in report if k != "sources"):
+            raise ValueError("pilot preview differs from the original workload")
     OUT.mkdir(parents=True, exist_ok=True)
     save(OUT / "summary.json", report)
     print("Preview only. Connect is provisional. Qwen updates are disabled.")
