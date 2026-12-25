@@ -9,14 +9,18 @@
 - Use `.venv/bin/python`. Update `uv.lock` deliberately and record package changes.
   Follow the [verification commands](README.md#reproduce-phase-1). Never fetch
   a model as a fallback for a missing local path.
-- Phase 1 is setup only. Do not start large downloads, training or expensive
-  experiments under that authorization. Keep data, weights, checkpoints,
+- Phase 2 data construction is complete. Large model downloads, training and
+  expensive experiments remain outside that authorization. Keep data, weights, checkpoints,
   caches, secrets, model outputs and environments out of Git. Check
   `git status --short --untracked-files=all` before any local commit.
 - Check source licenses and record immutable revisions and checksums before use.
   The upstream MathDial test file stays outside this study. Split by problem
   group **before** expanding dialogues. Never optimize on the sealed holdout.
   It stays closed until the evaluation and checkpoint freeze is recorded.
+- Read [the data record](docs/DATA.md) before working with examples. Use
+  `scripts.data_store.load_development` with the required stage only. Check the
+  locks via `.venv/bin/python -m scripts.prepare_data --verify`. Leave both
+  the mixed raw source and sealed data inaccessible. Never rebuild to inspect a split.
 - Score only the final teacher response content during training. Verify actual
   token spans, shift, padding and truncation against the real tokenizer and loss.
   Keep gold answers, labels and future text out of model inputs.

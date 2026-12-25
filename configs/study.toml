@@ -18,6 +18,8 @@ id = "eth-nlped/mathdial"
 revision = "acc3878459e0bd8c04ab840056572f0b8b1abe1f"
 split_seed = 314159
 source_file = "train.jsonl"
+review_pct = 65
+merge_pct = 80
 group_fractions = { train = 0.70, validation = 0.15, test = 0.15 }
 development_dir = "data/processed/development"
 sealed_dir = "data/splits/sealed"

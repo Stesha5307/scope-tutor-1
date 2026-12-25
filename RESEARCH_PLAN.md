@@ -4,7 +4,7 @@ For unseen problem groups, does adding a QLoRA adapter trained on
 MathDial improve Qwen3-4B's next tutoring response beyond a carefully developed,
 frozen prompt?
 
-**Phase 1 completed on 2026-12-25.** Subsequent phases are proposals.
+**Phases 1 and 2 completed on 2026-12-25.** Subsequent phases are proposals.
 No tutoring outcomes are known. Freeze a dated local protocol before testing.
 
 ## What the comparison identifies
@@ -42,7 +42,12 @@ can assess tutor responses, with no direct measurement of student learning.
   weights or data. Record evidence and limitations in [LOG.md](LOG.md).
   No inference with the actual 4B checkpoint is claimed.
 
-### 2. Establish a defensible problem split — next
+### 2. Establish a defensible problem split — complete
+
+The [construction record](docs/DATA.md) accounts for all 2,262 source rows.
+Two independent builds matched and the [lock](configs/mathdial.lock.json)
+records zero cross-split conflicts. Of 1,031 groups, 722 are for training,
+78 for prompt development, 77 for checkpoint selection and 154 for testing.
 
 The [published split](https://aclanthology.org/2023.findings-emnlp.372.pdf#page=7)
 mixes seen and unseen problems. Use only the pinned upstream `train.jsonl`
@@ -76,7 +81,7 @@ Reconcile every source row to exactly one group or an exclusion. Record aggregat
 counts and hashes without printing held-out examples. Test that a development
 loader refuses to open sealed paths. Lock the manifests.
 
-### 3. Validate the model, scoring protocol and prompt
+### 3. Validate the model, scoring protocol and prompt — next
 
 - After authorization for large weights, verify the source revision and file
   digests, convert once locally and retain the conversion command and checksums.

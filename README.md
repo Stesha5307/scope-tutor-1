@@ -4,9 +4,10 @@ HQScope is testing whether fine-tuning Qwen3-4B on MathDial improves the next
 tutor response to a student working on a held-out math problem. This is a local
 research project independent of Polya.
 
-**Phase 1 complete.** The Mac passed an MLX Metal check and an offline generation
-test with tiny random weights. No MathDial files or pretrained weights have been
-downloaded. No model has been trained or evaluated for tutoring quality.
+**Phase 2 complete.** The Mac passed an MLX Metal check and offline generation
+with tiny random weights. We prepared a [problem-disjoint MathDial split](docs/DATA.md)
+from the upstream training file. The 154-group holdout is sealed. No pretrained
+weights were downloaded, and no model has been trained or scored.
 
 | Arm | Shared 4-bit Qwen3-4B | Specialized system prompt |
 | --- | --- | --- |
@@ -50,6 +51,16 @@ research meaning. For a later approved local conversion, the same command accept
 `--model-dir /absolute/path/to/local/conversion`. It accepts no remote model ID.
 Shape checks alone cannot authenticate the source revision.
 
+## Verify Phase 2
+
+```sh
+.venv/bin/python -m scripts.prepare_data --verify
+```
+
+This checks the [split receipt](configs/mathdial.lock.json) against the local
+lock and checks permissions without opening any examples. For a new checkout,
+follow the [data setup instructions](docs/DATA.md#reproduce-in-an-empty-data-workspace).
+
 ## Navigate the study
 
 - [Draft settings](configs/study.toml) specify source revisions, arms, seeds and
@@ -67,5 +78,5 @@ Local-only directories hold raw inputs in `data/raw/`, derived examples in
 in `checkpoints/` and per-run outputs in `results/`. Keep approved summaries in
 the journal. Do not put test files beside MLX-LM training files.
 
-**Next milestone** — implement grouping and leakage checks using synthetic
-fixtures, then acquire only the pinned MathDial training file in Phase 2.
+**Next milestone** — audit visible context, validate the real Qwen checkpoint
+after download approval, calibrate the rubric and optimize prompt B in Phase 3.

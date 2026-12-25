@@ -1,0 +1,53 @@
+{
+  "dataset": "eth-nlped/mathdial",
+  "files": {
+    "prompt/manifest.jsonl": "ae141d154ead8a817f9f78f03256f875a864c1383adf3c4664eb5485138af8d0",
+    "prompt/records.jsonl": "dab3c76b6767cec7d7711c47ab59095a0a616dfc031af3814c14a9757b60fbaf",
+    "prompt/references.jsonl": "6ce8f577ad37f93960ea3fd75c0fbcfd26f0a1834222396604b9c6fcce4f18dc",
+    "selection/manifest.jsonl": "3499eaa433cec9cf4974d8d0f1a1dc4282e0ae1d89507b8619133d9094a2ce3d",
+    "selection/records.jsonl": "cdd426ce922e4b50d5d1b27683aca6eda305358f087b44ec3f386af181c27888",
+    "selection/references.jsonl": "e0e85abb3ac455c06b2b6ac85fbf0c3abd46848411ceaafa62c96b61706ef4da",
+    "test/exclusions.jsonl": "4b16b2828c7e5f71065f702ef75d76878dad8da73edb5b68d5a65b9bca3f6bca",
+    "test/manifest.jsonl": "d8b0af2eba24248e337a001663315f5d2519a2495409d18c35ab4d3bcd1a47e4",
+    "test/records.jsonl": "73d037f09c85d4161a7a037de2b78fc58c4976bd7b841d20221b76efe49ac488",
+    "test/references.jsonl": "b4e45d7a568936e18539126e3a7e759e43be7296717e8050ec275644dd605641",
+    "train/manifest.jsonl": "55d620b8b50006857a754c5ad000cf1e6933c386dde180eb7369f7e604dffe5d",
+    "train/records.jsonl": "78fac53718c1525d27b1bc7b5f602810d407c09a6f34385269eaceccc816412a",
+    "train/references.jsonl": "0a6a934d8ecdf1b80ed254e029c4e87138085f4fd4d9fcc91a2c9575b2ff65c5"
+  },
+  "format": 1,
+  "revision": "acc3878459e0bd8c04ab840056572f0b8b1abe1f",
+  "seed": 314159,
+  "settings_sha256": "6ae243e6a754422278d9fef39a5581db9d68c1af1ab8c59832db58766c108eec",
+  "source_sha256": "d6135869c02dccf8d14756fa2f0367c5352922bb263ec22dc0eeace4da815d43",
+  "statistics": {
+    "cross_split_conflicts": 0,
+    "excluded": {
+      "embedded_role": 1,
+      "empty_turn": 36,
+      "unknown_speaker": 3
+    },
+    "groups": 1031,
+    "near_pairs_borderline": 0,
+    "near_pairs_merged": 0,
+    "source_rows": 2262,
+    "splits": {
+      "prompt": {
+        "groups": 78,
+        "rows": 169
+      },
+      "selection": {
+        "groups": 77,
+        "rows": 158
+      },
+      "test": {
+        "groups": 154,
+        "rows": 334
+      },
+      "train": {
+        "groups": 722,
+        "rows": 1561
+      }
+    }
+  }
+}
