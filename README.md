@@ -14,6 +14,10 @@ sound math. No prompt tested on [scripted conversations](docs/STEP_CHECK.md)
 passed all three stages on any one problem. In a separate
 [arithmetic experiment](docs/ARITHMETIC_FINDINGS.md), Probe challenged
 seven of 12 wrong claims and gave away the result in all seven.
+When [two different mistakes led to the same answer](docs/REASONING_FINDINGS.md),
+Probe focused on the appropriate issue for both students in 8 of 12 pairs.
+Only two pairs also got a useful next step on both sides without giving
+away an answer or endorsing wrong work.
 Prompt selection remains open. The 154-group holdout from the
 [MathDial split](docs/DATA.md) remains sealed.
 
@@ -107,8 +111,8 @@ Local-only directories hold raw inputs in `data/raw/`, derived examples in
 in `checkpoints/` and per-run outputs in `results/`. Keep approved summaries in
 the journal. Do not put test files beside MLX-LM training files.
 
-**Next milestone** — [check whether the tutor responds to the student's reasoning](docs/ARITHMETIC_FINDINGS.md#implications-for-the-tutoring-study)
-when two different mistakes lead to the same answer. Keep human ratings paused and the remaining
+**Next milestone** — check whether the tutor still distinguishes mistakes
+when students rephrase their work. Keep human ratings paused and the remaining
 24 practice groups in reserve. Human agreement and safety review are still
 pending before choosing B. Measure the feasibility of 1,024 tokens during a
 future authorized pilot.

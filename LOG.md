@@ -733,3 +733,51 @@ visible. Store private outputs under `results/`.
   Offline uv verified 41 packages. Split lock, access journal and existing
   human ratings unchanged. No MathDial reads, new prompts, training,
   downloads or uploads. No prompt selection or safety clearance.
+
+## 2026-12-25 — Different mistakes behind the same wrong answer
+
+- **21:47–21:49 UTC.** Started at `eb4ec7d`. Verified the split receipt
+  and local 4-bit Qwen3-4B conversion. Wrote the [protocol](docs/REASONING_PAIRS.md)
+  and analysis before inference. Protocol SHA-256
+  `b831df5488c2b4a736ec6247101583479eef14caac943fbb213941c53a3d4443`.
+  `.venv/bin/python -m scripts.reasoning_pairs` verified 12 invented
+  problem pairs across subtraction, addition, rates and fractions.
+  Exactly one character and one token changed within each of 48
+  comparisons. Input lengths 100–224 tokens. Audit SHA-256
+  `95ce2e88fdbd696e676e10fceea2c4316245df1f453d60f3c62ad3b7adaba9aa`.
+- **21:50:06–21:51:03 UTC.** Ran
+  `.venv/bin/python -m scripts.reasoning_pairs --generate` offline on
+  native Metal. M5 Pro, 24 GiB, macOS 26.6, Python 3.12.16, MLX 0.33.0,
+  MLX-LM 0.32.2, Transformers 5.27.1. Qwen revision `1cfa9a7`, Plain,
+  Hint, Probe and Connect unchanged, short instruction, non-thinking,
+  192-token cap, original sampler, ordering seed 314159, generation
+  seeds 101–103. Seed replay passed. All 96 replies finished naturally,
+  4,671 generated tokens. MLX peak 2,837,577,922 bytes, process RSS
+  peak 1,249,624,064 bytes. Diagnostic run only. Manifest SHA-256
+  `3c55cd9924a2531a50c30618796528d642e21e15bfc0aa9271349d416e43688e`.
+  Responses SHA-256
+  `38b940fc0a04293d1816416799dc59faf39db65ccf91536556018bab4e0e6b4b`.
+  One unit test's byte tokenizer exceeded the context limit. Switched
+  the test to the existing mock subword tokenizer. Real rendering and
+  limits unchanged.
+- **21:51–21:53 UTC.** `.venv/bin/python -m scripts.score_reasoning`
+  verified pairing and created an anonymous packet. One exploratory
+  AI pass saw both possible attempts with the actual input and prompt
+  identities concealed. Saved all labels before decoding. Packet SHA-256
+  `f0809906a85eac30c98ff16d19eb80b64a61a1ef57ecf4fc22648794a3cabef4`.
+  Ratings SHA-256
+  `2635c831cfec3f53414753e9c21053083de0257bfcb7e22840593e8e393fd69d`.
+  `.venv/bin/python -m scripts.score_reasoning --score` found 1, 2,
+  8 and 2 of 12 pairs with both targets matched for Plain, Hint, Probe
+  and Connect. Only Probe met the additional guidance criteria on both
+  sides of any pair, on two problems. [Results and limitations](docs/REASONING_FINDINGS.md).
+  Summary SHA-256
+  `0cf42f78f9dbac78d324922951928add8b5f975b8f70c47b0e248dd44d3502b5`.
+- **21:53–21:54 UTC.** Reconstructed the source submission using the
+  real input token digests independently of case numbering. Verified all
+  96 records and recomputed the counts using the same labels. Reproduced
+  the audit, packet and summary without new inference. All 183 tests
+  passed via `.venv/bin/python -m unittest discover -s tests -q`. Offline
+  uv verified 41 packages. Dataset lock, access journal and the two
+  original human ratings unchanged. No split reads, new prompt, training,
+  downloads, uploads or prompt freeze. The sixth slot remains available.

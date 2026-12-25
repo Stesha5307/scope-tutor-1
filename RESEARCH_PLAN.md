@@ -103,9 +103,14 @@ common. On [invented arithmetic pairs](docs/ARITHMETIC_FINDINGS.md),
 Probe avoided explicit approval of wrong work but disclosed the result in
 seven of 12 such replies. It suggested a specific check without disclosure
 three times. In all three it used the same wording for correct work except
-for the submitted number. Next, vary the student's reasoning while holding
-the wrong answer fixed. Retain all earlier candidates and reserve the
-sixth slot. No prompt is eligible for a freeze yet.
+for the submitted number.
+
+In [12 paired reasoning problems](docs/REASONING_FINDINGS.md) with the
+same wrong answer, Probe focused on both students' respective mistakes
+in eight pairs. Only two pairs also met the stricter guidance criteria.
+No prompt isolated the copied numerator in any fraction pair. Check
+sensitivity to wording on invented examples before using the sixth slot.
+Retain all earlier candidates. No prompt is eligible for a freeze yet.
 
 Use [independent review](docs/REVIEW.md) on the short replies. Retain the
 earlier long-reply packets separately. A two-sentence request limits the
