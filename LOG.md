@@ -797,3 +797,51 @@ visible. Store private outputs under `results/`.
   Verified the remote commit with `git ls-remote` and set local `main`
   to track `origin/main`. Updated [the working instructions](AGENTS.md)
   for future milestone pushes. No training or new data access.
+
+## 2026-12-25 — Inputs for a possible direct comparison
+
+- **23:44 UTC.** At `c7c10d4` ran
+  `.venv/bin/python -m scripts.pilot_readiness` on the M5 Pro, 24 GiB,
+  macOS 26.6, Python 3.12.16 and psutil 7.2.2. Available memory was
+  4.32, 4.21 and 4.42 GiB. Each pressure reading was 2 (warning).
+  Swap used stayed at 14.74 GiB. Exit 2, below the 10 GiB requirement.
+  Receipt SHA-256
+  `2dd33215b159552c5fdf4fddee6d5ca2e55746dea06fc257e338d39c673896db`.
+  No authorization for real updates. Training stays disabled.
+- **23:46 UTC.** The first reviewer offered to resume calibration.
+  Checked that the two independent orders cover the same 30 replies
+  on six problems. Presented the next unscored item in chat. Prior
+  exposure includes aggregate findings and an earlier abbreviated
+  presentation of that item. Two scores saved locally, no new rating
+  supplied. Independent second review and safety review still pending.
+- **23:48 and 23:54 UTC.** Ran
+  `.venv/bin/python -m scripts.prepare_comparison` twice with Transformers
+  5.27.1 and the existing locked tokenizer. The [proposal](docs/EXPLORATORY_COMPARISON.md)
+  covers a separate four-update trial with Probe. Protocol SHA-256
+  `65c8c5978865fb055da2a7ae59834df04635f0107cd37fe6880c9ead55a2f52a`.
+  Of 9,997 training replies, 3,667 across 722 groups fit 512 tokens.
+  Seed 41 selected 32 complete replies from distinct groups, including
+  12 openings. Lengths 277–506, 13,010 total tokens and 769 scored
+  teacher tokens. Reproduced these counts from the earlier Hint ledger
+  with the 26-token prompt length adjustment.
+- The 24 familiar practice groups matched the first pilot inputs and
+  seeds before adding the shared short request and Probe. Eight each
+  for seeds 101, 102 and 103, 267–373 input tokens, zero group or
+  record overlap with training. Both previews returned receipt SHA-256
+  `5efcc8c3766587c38715f868af5deab1eda749d0a904b133c00229f91b426b18`.
+  Access logs show only training and prompt development. No additional
+  groups screened. No generation, optimization or checkpoint selection.
+  The holdout remains sealed.
+- **23:51–23:54 UTC.** Screened a [candidate Kaggle dataset](docs/SOURCES.md#additional-dataset-considered-and-excluded)
+  separately via the public API. The initial metadata request failed
+  DNS resolution inside the sandbox. Read version 1 in memory with
+  network access. The 48 conversations include programming and deep
+  learning explanations. Excluded from the study. No data retained or
+  dependency added.
+- **23:54 UTC.** Four new tests initially failed during setup because
+  the byte tokenizer lacked the unencoded template option. Extended
+  the test fixture. All 187 offline tests then passed with
+  `.venv/bin/python -m unittest discover -s tests -q`. Offline uv
+  verified 41 packages. `.venv/bin/python -m scripts.prepare_data --verify`
+  confirmed the original split lock. The private ratings export is
+  unchanged. No result yet on the effect of fine-tuning.

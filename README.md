@@ -7,7 +7,7 @@ research project independent of Polya.
 **Phase 3 in progress.** Qwen3-4B runs on the local Mac. In a
 [short-reply check](docs/SHORT_STUDY.md), all 100 replies finished, but the
 model often agreed with wrong work. A separate safety check flagged
-encouragement of bullying. [Human review](docs/REVIEW.md) is paused.
+encouragement of bullying. [Human review](docs/REVIEW.md) is incomplete.
 In a [comparison of the saved AI scores](docs/PROMPT_COMPARISON.md),
 Probe gave ten actionable hints on 20 problems. Six of those hints had
 sound math. No prompt tested on [scripted conversations](docs/STEP_CHECK.md)
@@ -37,7 +37,9 @@ verified 32 teacher replies across 32 training problems. A [two-layer
 Qwen3 rehearsal](docs/QWEN_LOOP.md) tested the guarded loop, including
 an interrupted update and an exact adapter reload. A separate live
 memory check stopped below the proposed 10 GiB starting target.
-Qwen3-4B fine-tuning remains disabled.
+For a [possible comparison using Probe](docs/EXPLORATORY_COMPARISON.md),
+we verified 32 training examples and 24 previously screened practice
+problems with no overlap. Qwen3-4B fine-tuning remains disabled.
 
 | Arm | Shared 4-bit Qwen3-4B | Specialized system prompt |
 | --- | --- | --- |
@@ -111,8 +113,8 @@ Local-only directories hold raw inputs in `data/raw/`, derived examples in
 in `checkpoints/` and per-run outputs in `results/`. Keep approved summaries in
 the journal. Do not put test files beside MLX-LM training files.
 
-**Next milestone** — check whether the tutor still distinguishes mistakes
-when students rephrase their work. Keep human ratings paused and the remaining
-24 practice groups in reserve. Human agreement and safety review are still
-pending before choosing B. Measure the feasibility of 1,024 tokens during a
-future authorized pilot.
+**Next milestone** — have two people independently score the first 30
+practice replies and check their agreement. Keep the 24 unscreened groups
+in reserve. Check sensitivity to rephrasing on invented problems. Complete
+the separate safety review before choosing B. Measure the feasibility of
+1,024 tokens during a future authorized pilot.

@@ -44,3 +44,26 @@ reports that roughly 60% of upstream test problems occur in training. Human
 teachers interacted with simulated students. Both facts constrain interpretation.
 Report filtering, grouping, role conversion, masking and exclusions as changes
 to the source dataset.
+
+## Additional dataset considered and excluded
+
+On 2026-12-25 UTC we screened version 1 of monkwarrior08's
+[Deep Learning Tutor Dataset](https://www.kaggle.com/datasets/monkwarrior08/deep-learning-tutor-dataset/versions/1).
+Kaggle's [metadata](https://api.kaggle.com/v1/datasets/view/monkwarrior08/deep-learning-tutor-dataset)
+lists MIT. The card does not establish the authorship, permissions or
+expert review of each dialogue. The [file list](https://api.kaggle.com/v1/datasets/list/monkwarrior08/deep-learning-tutor-dataset?datasetVersionNumber=1)
+shows one file, `Data (1).jsonl`, 422,381 bytes, SHA-256
+`e788e350b62ec0763c67551e938ebd89d0666a7efb9709368e64fe219cd22417`.
+
+We parsed all 48 JSON lines in memory. Each record had just a
+`messages` field. In 39 records the user spoke more than once. The
+median assistant message contained 172 whitespace-separated words
+including any code. We inspected the start of every eighth conversation,
+starting with the first. Examples covered Python and neural networks.
+This sample does not establish the subject of every conversation.
+
+The file lacks separate reference solutions and mistake labels for
+checking a student's math. Adding it would change the training domain
+and the mix of reply lengths. Keep it outside all arms, prompt design,
+review packets and splits. A future study of code tutoring could examine
+these dialogues after checking provenance and permissions.

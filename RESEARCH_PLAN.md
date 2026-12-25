@@ -91,8 +91,8 @@ See [the pilot record](docs/PROMPT_PILOT.md). On 20 fresh eligible groups,
 five conditions produced 100 complete [short replies](docs/SHORT_STUDY.md).
 Five of six candidate slots have been used. Twenty-four prompt-development
 groups remain unscreened. Preserve them until calibration and safety review
-inform the remaining development plan. Human calibration is paused after
-two responses from one person. Leave missing ratings blank. The fifth
+inform the remaining development plan. Human calibration is incomplete.
+Record prior exposure to study results and leave missing ratings blank. The fifth
 candidate asks students to identify the quantities, explain relationships
 and combine them, one step at a time. A [scripted follow-up](docs/STEP_CHECK.md)
 checks this behavior separately from the first-response primary analysis.
@@ -192,6 +192,12 @@ The verified 4B factory, frozen prompt and authorized real pilot remain
 open. Use the [pilot protocol](docs/RESOURCE_PILOT_PLAN.md) and record
 any revisions before starting. Do not use this deliberately length-ordered
 workload for model selection or general throughput estimates.
+
+For a separate [exploratory comparison](docs/EXPLORATORY_COMPARISON.md),
+we checked inputs for the same provisional Probe prompt with and without
+an adapter. This uses 32 training groups and 24 previously examined
+practice groups. No adapter has been fitted. These familiar problems
+cannot establish generalization or inform checkpoint selection.
 
 - Expand training examples under the [teacher-only contract](training/README.md).
   Compare token spans on synthetic edge cases and at least 30 real training
