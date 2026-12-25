@@ -158,10 +158,14 @@ coverage with frozen B, decide the budget and record the rule before
 adapter training. Keep all model selection independent of the holdout.
 
 The [synthetic GPU verification](docs/WEIGHTED_LOSS.md) passed for both
-weighting rules with 8, 9 and 14 replies. A candidate custom accumulation
-loop would distribute all replies across nearly equal windows. Verify
-that loop with the chosen optimizer before adopting any rule. The latest
-memory readings were below the planned pilot headroom.
+weighting rules with 8, 9 and 14 replies. The [optimizer rehearsal](docs/TOY_UPDATES.md)
+verified four AdamW steps and checkpoint reload on a disposable layer
+with nearly equal accumulation windows. Default precision failed the
+numerical tolerance. The same check passed with full float32 matrix
+calculations. Record the precision setting and dtypes before a Qwen
+pilot and keep comparable operations consistent between arms. Verify
+the choice on the actual model. The synthetic run does not satisfy the
+Phase 4 exit criterion. Memory readings were below the planned headroom.
 
 - Expand training examples under the [teacher-only contract](training/README.md).
   Compare token spans on synthetic edge cases and at least 30 real training

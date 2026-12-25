@@ -98,7 +98,14 @@ microbatch call `weighted_arrays` with the corresponding contributions.
 The weighted callback returns a sum with scaling already applied. Sum
 the gradients in each planned window without dividing again. Passing
 that result into the stock trainer's fixed-count division would change
-the scale. There is no integrated optimizer or enabled training path.
+the scale. A [simulation](../docs/TOY_UPDATES.md) used this callback with
+AdamW on a single disposable layer. The Qwen training path stays disabled.
+
+For the simulation we pinned AdamW betas to 0.9 and 0.999, epsilon to
+1e-8 and bias correction to false. The default matrix precision on this
+Mac failed the first-step comparison. Full float32 matrix calculations
+passed with the same bounds. Log the precision setting, dtypes and all
+optimizer options explicitly before any real run.
 
 ## Adaptation
 

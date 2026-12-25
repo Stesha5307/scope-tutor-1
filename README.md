@@ -21,9 +21,11 @@ showed that skipping broad openings and bare greetings would leave 96 of
 722 training problem groups without a first reply. We kept the original
 conversations. A [comparison of five weighting rules](docs/BALANCE_FINDINGS.md)
 supports testing equal weight per problem group. The [synthetic GPU check](docs/WEIGHTED_LOSS.md)
-verified this calculation, including uneven final batches. Available memory
-was below the [proposed pilot target](docs/ENVIRONMENT.md#first-pilot-budget).
-Training has not started.
+verified this calculation, including uneven final batches. A [four-step
+optimizer rehearsal](docs/TOY_UPDATES.md) passed twice on an invented layer
+after enabling full float32 matrix calculations. The default failed the
+accuracy check. Available memory was below the [proposed pilot target](docs/ENVIRONMENT.md#first-pilot-budget).
+Qwen fine-tuning has not started.
 
 | Arm | Shared 4-bit Qwen3-4B | Specialized system prompt |
 | --- | --- | --- |

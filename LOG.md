@@ -534,3 +534,45 @@ visible. Store private outputs under `results/`.
   access journal and saved ratings. No data reads, model weight loads,
   parameter updates or optimizer steps. Prompt selection, integration
   with a custom optimizer loop and the training pilot remain open.
+
+## 2026-12-25 — Four-step simulation on a disposable projection
+
+- **07:52–07:55 UTC.** Started at `4c895b1`. Verified the split receipt.
+  Defined the [protocol](docs/TOY_UPDATE_PLAN.md) before running,
+  original SHA-256
+  `9321226271c9c3936c5ca7b050c927b01094e813e697ca94ee9999a7c84543c4`.
+  Used invented chats, local tokenizer, Connect and seed 41. Compared
+  MLX-LM's rank-8 adapter over a single synthetic 4-bit projection with
+  a NumPy 2.5.5 float64 reference, checked by finite differences.
+  AdamW used learning rate 0.00005, betas 0.9 and 0.999, epsilon 1e-8,
+  no weight decay and no bias correction. No Qwen weights loaded.
+- **10:26–10:29 UTC.** The initial native Metal run of
+  `.venv/bin/python -m scripts.check_toy_updates` and diagnostic repeat
+  failed at the first update. Observed loss 5.5717806220 vs reference
+  5.5718034660, beyond the 1e-5 bound. Both quantized and dense GPU
+  projections differed from float64 by up to 2.666e-4. Substituting the
+  frozen GPU scores into an independent loss calculation gave 5.5717806800.
+  Following the [MLX precision documentation](https://ml-explore.github.io/mlx/build/html/usage/precision.html),
+  added a local full-precision run with `MLX_ENABLE_TF32=0`. Kept the
+  original thresholds. Amended protocol SHA-256
+  `25d878ecd30f08e52d603531fb29a30f1b7ff5c1b4d2fc15dd8b4cfeeac97796`.
+- **10:29:52 and 10:31:19 UTC.** The amended command passed twice on
+  M5 Pro, 24 GiB, macOS 26.6, Python 3.12.16, MLX 0.33.0, MLX-LM 0.32.2,
+  Transformers 5.27.1. Both weighting rules completed four steps under
+  each schedule. Maximum loss error below 5.68e-7, adapter error below
+  3.79e-8. Frozen arrays and reloaded scores matched exactly. Resumed
+  steps matched all uninterrupted results. MLX peaked at 1,318,951
+  bytes. Process RSS peaks were 256,835,584 and 255,508,480 bytes.
+  Available estimates 6.92 and 6.89 GiB stayed below the proposed
+  pilot target. [Findings and limitations](docs/TOY_UPDATES.md).
+  Matching checks digest
+  `aa4097b1f8c2e83fb72ed27aeaebc934ac307643cd93573dfe0d737d32dd0778`.
+  Private report SHA-256 values
+  `ca5f7940e6738302f85bbd2d1866cb47c9d7816fd55bbfb639d1ee9096dfb833`
+  and `17ffb34657d38b899c15944bf3c979a99c4a3a65d9f38bc82d313f6e9be9d432`.
+- **10:31–10:33 UTC.** The final control using `--default-precision`
+  reproduced the original failure exactly. All 127 tests passed via
+  `.venv/bin/python -m unittest discover -s tests -q`. Offline uv
+  verified 41 packages. Verified both reports, source digests, unchanged
+  access log and reviews. No temporary model files remain. No MathDial
+  reads, Qwen updates, prompt selection or holdout access.
