@@ -72,6 +72,10 @@ Both covered 722 problem groups and all 1,561 first replies. The larger
 batch exercises padding on CPU only. The proposed training microbatch
 remains one. GPU training memory and optimizer behavior remain unmeasured.
 
+The [dialogue audit](../docs/DIALOGUE_FINDINGS.md) measures which kinds of
+teacher invitations survive those limits. [Opening flags](opening_flags.py)
+are used for analysis only. They have no effect on the batch iterator.
+
 ## Adaptation
 
 Use MLX affine 4-bit weight quantization, group size 64. This is the MLX

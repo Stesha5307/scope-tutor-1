@@ -133,6 +133,14 @@ The [CPU batch check](training/README.md#batch-verification) verified
 teacher selection and exclusions with the provisional Connect prompt.
 No changes to the original teacher text or model were made.
 
+The [training dialogue audit](docs/DIALOGUE_FINDINGS.md) examined 30 new
+training groups. With the provisional Connect prompt, 1,024 tokens retained
+all sampled relationship questions identified by each AI pass. At 512, only
+four remained in each pass. Preserve original dialogues. Treat flags as
+review cues. Before any filtering, specify a versioned policy, quantify
+coverage of initial replies and later context, and repeat the mask audit.
+Keep this content check separate from human calibration and prompt selection.
+
 - Expand training examples under the [teacher-only contract](training/README.md).
   Compare token spans on synthetic edge cases and at least 30 real training
   examples, including repeated text, Unicode and multi-turn histories.

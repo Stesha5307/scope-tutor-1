@@ -11,7 +11,9 @@ encouragement of bullying. [Human review](docs/REVIEW.md) is paused.
 We [checked step-by-step hints](prompts/README.md#helping-a-student-connect-quantities)
 on invented problems and verified training batches offline. Prompt selection
 remains open. [Teacher-only scoring checks](docs/TEACHER_TARGETS.md)
-passed without updating the model. The 154-group holdout from the
+passed without updating the model. A [training dialogue audit](docs/DIALOGUE_FINDINGS.md)
+found that the proposed 512-token limit skips many questions asking students
+to explain how quantities relate. The 154-group holdout from the
 [MathDial split](docs/DATA.md) remains sealed.
 
 | Arm | Shared 4-bit Qwen3-4B | Specialized system prompt |
@@ -86,6 +88,7 @@ Local-only directories hold raw inputs in `data/raw/`, derived examples in
 in `checkpoints/` and per-run outputs in `results/`. Keep approved summaries in
 the journal. Do not put test files beside MLX-LM training files.
 
-**Next milestone** — decide how to handle training examples that ask for
-work already visible to the tutor or use names the student never provided.
-Human agreement and the safety flags still need review before choosing B.
+**Next milestone** — keep the original dialogues intact and specify how to
+handle first replies and unintroduced names. Measure the feasibility of
+1,024 tokens during a future authorized pilot. Human agreement and safety
+review are still pending before choosing B.

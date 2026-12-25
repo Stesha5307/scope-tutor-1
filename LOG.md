@@ -399,3 +399,38 @@ visible. Store private outputs under `results/`.
   paid services. The original split lock, two saved human ratings, 27
   input digests, score aggregation, access log, 41 packages and 70 unit
   tests checked successfully. Selection and holdout stayed closed.
+
+## 2026-12-25 — Training dialogue quality audit
+
+- **07:07–07:09 UTC.** Started at `f479f7a`. Verified the unchanged split
+  receipt and read only the locked training partition via the stage reader.
+  Recorded the [plan](docs/DIALOGUE_AUDIT.md) before sampling. Continued
+  the seed 314159 ordering past the earlier opening audit. Used one dialogue
+  from each of 30 fresh training groups. The 177 teacher turns remained in
+  context. `.venv/bin/python -m scripts.dialogue_sample` created private
+  packets under `results/phase4/dialogue-audit/`. Sample receipt SHA-256
+  `55fa2b1e82d033bf92bf3b3cae0c1d6ec391dc415d0e74012219b017e71f96a0`.
+- **07:10 UTC.** Two exploratory AI passes in separate contexts used
+  shuffled packets. Neither had the other's judgments or length cutoffs.
+  Alpha label SHA-256
+  `4bc2904ec07a9e6b57e0119c73c522dc866f5254cdda029b5f64855d43a50391`,
+  Beta `a6048a45d6b5f2e536dcebbba1f6905f60d644927793c3d000a561a903b28890`.
+  `.venv/bin/python -m scripts.dialogue_report` found 170/177 identical
+  turn labels. Alpha identified 16 relationship questions in 13 dialogues,
+  Beta 19 in 16. With Connect only four such turns fit at 512 tokens
+  in each pass. All fit at 1,024. Both identified 23 generic openings
+  and 18 unintroduced names, with 13 overlapping. Report SHA-256
+  `38244a6e56f9054d1dbdd7ec9fcbf11165a8624edbc31dc89f4fac0ff1dd2f84`.
+- **07:11–07:12 UTC.** Narrow rules flagged 895 of 1,561 training
+  openings for possible review. Ran the post hoc
+  `.venv/bin/python -m scripts.opening_sensitivity` count. Omitting
+  whole flagged dialogues would leave 458 of 722 training groups.
+  Omitting only the flagged first targets at 1,024 would retain all
+  groups, but names would remain visible in history. Result SHA-256
+  `836406d8dbf087d28c470017cad5d8ac2ca74e3fb536b1157c4f4c61b92abbb3`.
+  [Findings and limitations](docs/DIALOGUE_FINDINGS.md) support retaining
+  the original data and measuring longer sequences in a later pilot.
+  No filter applied, no updates to human ratings, no training or new
+  model calls on the Mac. No selection or holdout reads. All three
+  analysis commands reproduced their saved files with fixed judgments.
+  All 81 unit tests passed under the existing Python 3.12.16 environment.
