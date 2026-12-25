@@ -1,0 +1,153 @@
+# Scope Tutor-1 research plan
+
+For unseen problem groups, does adding a QLoRA adapter trained on
+MathDial improve Qwen3-4B's next tutoring response beyond a carefully developed,
+frozen prompt?
+
+**Phase 1 completed on 2026-12-25.** Subsequent phases are proposals.
+No tutoring outcomes are known. Freeze a dated local protocol before testing.
+
+## What the comparison identifies
+
+| Arm | Underlying checkpoint | Prompt at inference | Purpose |
+| --- | --- | --- | --- |
+| A | Original, converted once to 4-bit | No specialized system message | Baseline |
+| B | Same | Frozen tutor prompt | Strong prompting baseline |
+| C | Same plus selected adapter | Identical to B | Increment from tuning under B |
+| D | Same adapter as C | As in A | Prompt removal after tuning |
+
+The primary contrast is C−B on the [success rate](evaluation/README.md).
+B−A measures prompting alone. D−A estimates the effect of deploying the adapter
+without the prompt. C−D measures prompt reliance after tuning. Train with the
+frozen B prompt so the primary comparison uses the adapter in its training
+context. D then incurs a change in context. It cannot establish how training
+without the prompt would perform.
+
+Use the original chat-capable `Qwen/Qwen3-4B` in all arms. Quantize once with
+MLX affine 4-bit groups of 64. Keep the tokenizer, chat rendering, non-thinking
+mode, sampling policy, visible work and stopping rules fixed. “Unseen” means
+absent from our training and development problem groups. GSM8K problems may
+have appeared in pretraining. MathDial uses simulated students. This study
+can assess tutor responses, with no direct measurement of student learning.
+
+## Phases and exit criteria
+
+### 1. Establish the local environment — complete
+
+- Inventory the repository, CPU, GPU, memory, disk, interpreter and compatibility.
+  Record publisher licenses and proposed source revisions.
+- Create an isolated environment and reproduce it with the lockfile. Verify
+  dependency consistency, offline tests and a synchronized GPU calculation.
+- Load and generate from a disposable 4-bit Qwen3 fixture without fetching
+  weights or data. Record evidence and limitations in [LOG.md](LOG.md).
+  No inference with the actual 4B checkpoint is claimed.
+
+### 2. Establish a defensible problem split — next
+
+The [published split](https://aclanthology.org/2023.findings-emnlp.372.pdf#page=7)
+mixes seen and unseen problems. Use only the pinned upstream `train.jsonl`
+and create our own holdout. Leave upstream `test.jsonl` unopened. This
+sacrifices data and direct published-split comparability for a clear boundary.
+
+1. First develop the parser and grouping tests on invented fixtures. Then
+   fetch just the named file, verify revision, license and SHA-256, and store
+   an immutable local copy. Avoid automatic dataset loaders that fetch all splits.
+2. Before human content review, group by shared `qid` **or** canonical problem
+   text. Normalize Unicode, whitespace and case, preserving numeric values,
+   operators and units. Link connected components transitively. Before allocation,
+   define and test a conservative rule for near duplicates, including templates
+   with changed names or numbers. Quarantine ambiguous cases and log counts.
+   Audit duplicate dialogue and prefix fingerprints too.
+3. Sort canonical component IDs by a seeded stable hash, breaking ties by ID.
+   Allocate approximately 70/15/15% of groups to train/validation/test with
+   seed 314159. Fix rounding and sort order in code. Partition validation
+   groups again into disjoint prompt-development and checkpoint-selection
+   halves. Never split individual turns. Keep all transformations with the parent.
+4. During construction, compute only automated disjointness and integrity checks.
+   Write the test portion and its ID map under `data/splits/sealed/`. Retire the
+   mixed raw source from the development workflow. Expose only training and
+   the appropriate validation subset to each stage. Deny test paths by default.
+   Keep a local access log. Never sample or profile the sealed content.
+
+**Exit** — two independent builds from fixed bytes reproduce identical manifest
+hashes during construction. Require zero shared IDs, canonical questions,
+duplicate dialogue fingerprints or unresolved cross-split near duplicates.
+Reconcile every source row to exactly one group or an exclusion. Record aggregate
+counts and hashes without printing held-out examples. Test that a development
+loader refuses to open sealed paths. Lock the manifests.
+
+### 3. Validate the model, scoring protocol and prompt
+
+- After authorization for large weights, verify the source revision and file
+  digests, convert once locally and retain the conversion command and checksums.
+  Run the local-directory smoke test. Confirm the actual prompt tokens,
+  reproducible seed handling, stop behavior, bounded output and memory.
+- Define the input contract using only visible context. Audit at least 30
+  development examples against source roles. Test for gold, annotation and
+  future-turn leakage. Predefine scoring and exclusion rules on development.
+- Calibrate raters and execute the [bounded prompt search](prompts/README.md)
+  on prompt-development groups. Use no selection or test examples to author
+  candidates. Save scores for every candidate, including failures.
+
+**Exit** — zero annotation or future-turn leaks in automated checks and the
+manual audit. A and B run on identical cases. Record the rater calibration
+outcome, frozen prompt hash, template hash, snapshot and generation parameters.
+
+### 4. Prove loss correctness and resource feasibility
+
+- Expand training examples under the [teacher-only contract](training/README.md).
+  Compare token spans on synthetic edge cases and at least 30 real training
+  examples, including repeated text, Unicode and multi-turn histories.
+- Verify one-step shifted loss numerically, zero loss weight on every
+  non-teacher position and positive teacher count for every accepted example.
+  Require exact trainable parameter names and no changes to frozen tensors.
+- Only then run the [limited pilot](docs/ENVIRONMENT.md#first-pilot-budget).
+  Track coverage, finite losses, swap, pressure, throughput, peak allocation
+  and wall time. Reload the saved adapter and check fixed-input logits.
+
+**Exit** — all mask and leakage checks pass, four updates complete within the
+memory limits, only adapters change and reload reproduces logits within a
+declared numerical tolerance. Set and log the training budget and stop rules
+from measured throughput. A failing pilot requires a documented revision.
+
+### 5. Select adapters and freeze the evaluation
+
+- Predeclare a bounded schedule and evaluate at most three saved checkpoints
+  per training seed on the selection half of validation. Use the same schedule
+  for each seed. Choose the highest validation success rate subject to the
+  prespecified safety and disclosure limits. Break ties by lower disclosure
+  then earlier completed update. Never pick the best seed.
+- Estimate power or precision and rating workload using development outcomes.
+  Freeze the primary endpoint, meaningful effect, guardrails, sample size,
+  seeds, exclusion and retry rules, rubric, rater plan, anonymization, resource
+  protocol and analysis script. Run the whole pipeline on validation first.
+
+**Exit** — a dated local freeze record ties code and lockfile digests to the
+split, prompt, conversion and selected adapter hashes for every seed. Validate
+that B/C prompts match byte-for-byte and C/D use identical adapters per seed.
+A dry run must produce a complete paired table and intervals. Confirm zero
+post-seal test reads. If selection fails, keep the holdout closed.
+
+### 6. Perform one held-out evaluation
+
+Verify the freeze record before enabling test access. Execute the fixed suite
+once, log access, blind and rate outputs, then unblind and run the frozen
+analysis. Preserve failed generations and deviations. Do not use test outcomes
+to change prompt, checkpoint, eligibility or scoring.
+
+**Exit** — every eligible group has a recorded outcome or documented failure
+for every planned condition. Report the primary paired estimate, 95% interval,
+all component and safety outcomes, seed sensitivity, agreement, costs and
+exclusions. Label exploratory analyses. If contamination occurs, invalidate
+the affected confirmatory claim and document it.
+
+### 7. Reproduce and write up
+
+Recompute the tables from local immutable outputs in a fresh locked environment.
+Check estimates, denominators and figures against the original analysis.
+Document limits from pretraining exposure, simulated students, rater effects,
+prompt budget and sample size. Include negative, null and harmful outcomes.
+
+**Exit** — a second computation agrees to the declared precision, deviations
+are accounted for and a local report includes source attribution and a
+reproduction manifest. Publication and any integration are separate decisions.

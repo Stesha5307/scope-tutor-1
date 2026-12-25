@@ -1,0 +1,66 @@
+# Training contract
+
+**No training entry point is enabled.** The [draft pilot](../configs/study.toml)
+is a resource check for a future phase. Confirm the tokenizer and loss on
+synthetic cases before passing any examples to an optimizer.
+
+## What receives loss
+
+1. Assign whole problem groups to splits before producing examples. Parse
+   MathDial roles and delimiters explicitly. Remove dialogue-act tags, reject
+   malformed roles, and retain a local audit of excluded examples.
+2. For each eligible teacher reply, construct one causal example ending at
+   that reply. Use the problem, visible student work, earlier dialogue and
+   frozen B system prompt. Map student to `user` and teacher to `assistant`.
+   Drop later turns. Only include the initial incorrect solution if it is
+   the student's visible submission, and include it once.
+3. Render the prefix with the pinned Qwen template, generation header and
+   `enable_thinking=False`. Check the exact token boundary against the response.
+   Never infer a boundary by searching for a repeated substring. Reject or
+   explicitly resolve template mismatches before training.
+4. For token positions `[s,e)` occupied by **final teacher text**, score the
+   logits at positions `[s-1,e-1)`. Exclude all system and student text, earlier
+   teacher replies, headers, thinking delimiters, control tokens and padding.
+   Content-only loss leaves end-of-turn prediction unsupervised. Track output
+   truncation and stop behavior for all arms.
+5. Reject empty, malformed and overlong examples before batching. Record
+   exclusions by group and turn depth. Never truncate away supervised text.
+   Normalize by the number of supervised tokens within each example, then
+   average examples across the accumulation window. Document the resulting
+   weighting of longer dialogues.
+
+[MLX-LM prompt masking](https://github.com/ml-explore/mlx-lm/blob/main/mlx_lm/LORA.md#prompt-masking)
+considers the last chat message the completion. A single complete conversation
+would omit earlier teacher replies as targets. In version 0.32.2 the chat loader
+derives a start offset, and the default loss uses an inclusive upper bound on
+shifted positions. That can include template suffixes or the first padded token.
+Use an explicit content span and a tested loss. Treat `mask_prompt=true` as
+intent, insufficient on its own.
+
+[targets.py](targets.py) is a small independent reference for synthetic tests.
+It assumes a trusted final role and independently verified content IDs.
+Before optimization, compare the real MLX loss with a manual sum and test
+zero gradient **at masked logit positions** on multi-turn and padded fixtures.
+Student tokens still supply information to later predictions.
+
+## Adaptation
+
+Use MLX affine 4-bit weight quantization, group size 64. This is the MLX
+QLoRA implementation, distinct from NF4 recipes. Freeze all original weights.
+Apply rank-8 LoRA to query and value projections of the last eight blocks.
+MLX-LM's `scale` multiplies the adapter output directly. Use 2.0, dropout 0
+and AdamW with learning rate 0.00005 and zero weight decay for the pilot.
+The expected trainable count is 655,360 from
+`8 layers × rank 8 × ((2560 + 4096) + (2560 + 1024))`. Verify actual parameter
+names and count before proceeding.
+
+The [pilot budget](../docs/ENVIRONMENT.md#first-pilot-budget) counts eight
+microsteps per optimizer update. Align saves to completed updates. In the installed
+trainer validation runs before that iteration's update and saves run after it.
+Score saved adapters by reloading them so the selected digest identifies
+exactly what was evaluated.
+
+**Keep test data physically separate.** MLX-LM 0.32.2
+`mlx_lm/tuner/datasets.py::load_local_dataset` reads every present
+`train.jsonl`, `valid.jsonl` and `test.jsonl`. Supply only the development
+directory. Never supply a Hub dataset ID or a directory containing a holdout.

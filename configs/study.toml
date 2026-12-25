@@ -1,0 +1,67 @@
+# Design inputs only. Not an mlx_lm.lora config or authorization to train.
+status = "draft"
+primary_contrast = "C-B"
+test_released = false
+
+[model]
+id = "Qwen/Qwen3-4B"
+revision = "1cfa9a7208912126459214e8b04321603b3df60c"
+enable_thinking = false
+
+[model.quantization]
+bits = 4
+group_size = 64
+mode = "affine"
+
+[data]
+id = "eth-nlped/mathdial"
+revision = "acc3878459e0bd8c04ab840056572f0b8b1abe1f"
+split_seed = 314159
+source_file = "train.jsonl"
+group_fractions = { train = 0.70, validation = 0.15, test = 0.15 }
+development_dir = "data/processed/development"
+sealed_dir = "data/splits/sealed"
+
+[arms]
+A = { adapter = false, tutoring_prompt = false }
+B = { adapter = false, tutoring_prompt = true }
+C = { adapter = true,  tutoring_prompt = true }
+D = { adapter = true,  tutoring_prompt = false }
+
+[smoke]
+seed = 17
+max_tokens = 8
+
+[pilot]
+train = false
+fine_tune_type = "lora"
+training_prompt = "frozen_B"
+seed = 41
+microsteps = 32
+batch_size = 1
+grad_accumulation_steps = 8
+max_seq_length = 512
+grad_checkpoint = true
+optimizer = "adamw"
+learning_rate = 0.00005
+weight_decay = 0.0
+num_layers = 8
+target = "final_teacher_content"
+mask_prompt = true
+
+[pilot.lora_parameters]
+keys = ["self_attn.q_proj", "self_attn.v_proj"]
+rank = 8
+scale = 2.0
+dropout = 0.0
+
+[evaluation]
+training_seeds = [41, 42, 43]
+generation_seeds = [101, 102, 103]
+bootstrap_seed = 271828
+bootstrap_draws = 10000
+max_tokens = 192
+temperature = 0.7
+top_p = 0.8
+top_k = 20
+min_p = 0.0
