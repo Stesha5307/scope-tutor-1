@@ -89,9 +89,13 @@ Verified the real checkpoint and local conversion. Audited 30 practice cases
 and generated replies for 24 eligible problems under all three conditions.
 See [the pilot record](docs/PROMPT_PILOT.md). On 20 fresh eligible groups,
 five conditions produced 100 complete [short replies](docs/SHORT_STUDY.md).
-Four of six candidate slots have been used. Twenty-four prompt-development
+Five of six candidate slots have been used. Twenty-four prompt-development
 groups remain unscreened. Preserve them until calibration and safety review
-inform the remaining development plan.
+inform the remaining development plan. Human calibration is paused after
+two responses from one person. Leave missing ratings blank. The fifth
+candidate asks students to identify the quantities, explain relationships
+and combine them, one step at a time. A [scripted follow-up](docs/STEP_CHECK.md)
+checks this behavior separately from the first-response primary analysis.
 
 Use [independent review](docs/REVIEW.md) on the short replies. Retain the
 earlier long-reply packets separately. A two-sentence request limits the
@@ -125,6 +129,9 @@ No optimization has run. Inspect early generic requests and names absent
 from visible work before deciding which teacher targets to use. Recheck
 eligibility after freezing B. Compare 512 and 1,024 tokens if resources
 permit, since the shorter limit strongly favors early turns.
+The [CPU batch check](training/README.md#batch-verification) verified
+teacher selection and exclusions with the provisional Connect prompt.
+No changes to the original teacher text or model were made.
 
 - Expand training examples under the [teacher-only contract](training/README.md).
   Compare token spans on synthetic edge cases and at least 30 real training

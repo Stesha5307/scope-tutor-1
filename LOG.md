@@ -348,3 +348,54 @@ visible. Store private outputs under `results/`.
   documentation links. Before training, resolve human review, decide how
   to handle the targets, repeat the checks with the final prompt and
   validate the full batching and update path.
+
+## 2026-12-25 — Short-reply calibration started
+
+- At 06:45 UTC, Reviewer 1 began scoring in chat after reporting missing
+  form controls. Preserved the original response as a comment and checked
+  the local export against the packet and rating schema. The first problem
+  and student submission were abbreviated. The tutor reply was verbatim.
+  Use the original packet wording going forward.
+- The reviewer had access to earlier aggregate findings. Document this
+  exposure and chat transcription when interpreting calibration. The
+  second reviewer must score independently. No prompt decision was made.
+
+## 2026-12-25 — Human review paused, step-by-step practice
+
+- At 06:55 UTC, paused at the user's request after two completed reviews.
+  The third question was displayed with abbreviated context but received
+  no rating. Leave it and later items unanswered. No agreement estimate.
+  Preserve the two original ratings and the disclosure of prior exposure.
+  If review resumes, show the complete third item from the private packet.
+- Started from `c3fad95` with the earlier review journal entry pending.
+  Registered the fifth candidate, Connect, using the user's preference
+  for identifying quantities, exploring relationships and working one
+  step at a time. System length 112 tokens, SHA-256
+  `92ebb43678b4d8b595c306508c0aaca72890cdbf0b0b2fafdb75a45aaf8c6516`.
+  Used [a separate synthetic protocol](docs/STEP_CHECK.md) with Hint and
+  Probe as comparisons. No additional MathDial practice cases used.
+- **06:59:11–06:59:26 UTC.** Ran `.venv/bin/python -m scripts.step_check`
+  offline with Metal access on the M5 Pro, 24 GiB, macOS 26.6, Python
+  3.12.16, MLX 0.33.0 and MLX-LM 0.32.2. Reused the pinned Qwen3-4B
+  conversion and short-study decoding settings. Seeds 101–103 each
+  covered one invented problem at three fixed points. All 27 replies
+  finished, 1,071 generated tokens. Peak MLX 2,862,925,082 bytes, peak
+  process RSS 1,447,149,568 bytes. Diagnostic timings only. Local manifest
+  SHA-256 `3a58fddcbbecec80043fdab41c2c6921b7716e4153a33bf320bfcf61af7f69a3`,
+  responses `0fbe32268325998bb4f4625e84b429c88951b45fd02c9d793f35791485038a1d`.
+- A separate AI reviewer scored the anonymous synthetic packet. Saved
+  judgments before decoding labels, SHA-256
+  `9fc49af8c8d355b9da9d7079055a42de4f9e418b747f4c786bee0f1f5fc11aaf`.
+  `.venv/bin/python -m scripts.step_check --score` found 2/9 for Connect,
+  1/9 for Hint and 5/9 for Probe meeting all criteria. Disclosures were
+  6/9, 5/9 and 2/9 respectively. The [observations](prompts/README.md#synthetic-practice-observations)
+  are exploratory. No replacement human ratings or prompt selection.
+- **07:00 UTC.** Ran `.venv/bin/python -m scripts.check_batches` with
+  Connect on training records only. All 9,997 lengths matched the expected
+  change from Hint. Verified every retained teacher span, 3,102 at 512
+  and 8,985 at 1,024 tokens. CPU summary SHA-256
+  `f8e4a938d0e2523f9c39bdd6ddd1c2d7dae304f44adc2e7087af6bd68af4584f`.
+  No optimization, training exports, downloads, external publishing or
+  paid services. The original split lock, two saved human ratings, 27
+  input digests, score aggregation, access log, 41 packages and 70 unit
+  tests checked successfully. Selection and holdout stayed closed.

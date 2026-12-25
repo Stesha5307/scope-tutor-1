@@ -7,8 +7,10 @@ research project independent of Polya.
 **Phase 3 in progress.** Qwen3-4B runs on the local Mac. In a
 [short-reply check](docs/SHORT_STUDY.md), all 100 replies finished, but the
 model often agreed with wrong work. A separate safety check flagged
-encouragement of bullying. [Independent review](docs/REVIEW.md) and prompt
-selection remain open. [Teacher-only scoring checks](docs/TEACHER_TARGETS.md)
+encouragement of bullying. [Human review](docs/REVIEW.md) is paused.
+We [checked step-by-step hints](prompts/README.md#helping-a-student-connect-quantities)
+on invented problems and verified training batches offline. Prompt selection
+remains open. [Teacher-only scoring checks](docs/TEACHER_TARGETS.md)
 passed without updating the model. The 154-group holdout from the
 [MathDial split](docs/DATA.md) remains sealed.
 
@@ -84,5 +86,6 @@ Local-only directories hold raw inputs in `data/raw/`, derived examples in
 in `checkpoints/` and per-run outputs in `results/`. Keep approved summaries in
 the journal. Do not put test files beside MLX-LM training files.
 
-**Next milestone** — two people independently [review 30 short replies](docs/REVIEW.md).
-Check their agreement and investigate the safety flags before choosing prompt B.
+**Next milestone** — decide how to handle training examples that ask for
+work already visible to the tutor or use names the student never provided.
+Human agreement and the safety flags still need review before choosing B.

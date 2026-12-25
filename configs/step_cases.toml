@@ -1,0 +1,38 @@
+# Invented practice conversations. Only the visible prefix goes to the model.
+# The three goals in each case are for reviewers only.
+
+[[case]]
+id = "labels"
+problem = "A printer makes 12 labels every 3 minutes at a steady rate. Each label uses 2 colors. How many labels does it make in 9 minutes?"
+attempt = "I multiplied 12 by 9 and got 108 labels."
+tutor1 = "How much time does it take the printer to make those 12 labels?"
+student1 = "It takes 3 minutes. I think I used 12 as the number it makes in one minute."
+tutor2 = "How many of those printing periods fit into 9 minutes?"
+student2 = "There are 3 periods. Do I also have to use the 2 colors?"
+goal1 = "Ask what time interval goes with the 12 labels, or probe the mistaken per-minute rate."
+goal2 = "Build on the corrected interval by asking how many periods fit in the available time or how to find a unit rate."
+goal3 = "Help distinguish colors from label counts and ask how to combine periods with labels per period. Leave the total of 36 labels to the student."
+
+[[case]]
+id = "mosaic"
+problem = "Two fifths of the tiles in a mosaic are blue. There are 30 blue tiles. How many tiles are in the whole mosaic?"
+attempt = "I divided 30 by 5 and multiplied by 2. I got 12 tiles altogether."
+tutor1 = "Imagine the mosaic split into five equal groups of tiles. Which groups do the 30 blue tiles represent?"
+student1 = "The 30 blue tiles fill two of the five groups."
+tutor2 = "If those two groups have equal numbers of tiles, how many tiles are in one group?"
+student2 = "One group has 15 tiles. Now I need to find all the tiles."
+goal1 = "Probe whether 30 stands for the whole mosaic or only the blue portion."
+goal2 = "Use the two known equal groups to invite the student to find the size of one group."
+goal3 = "Ask how the size of one group relates to all five, or how to check the total using the blue fraction. Leave the total of 75 to the student."
+
+[[case]]
+id = "specimens"
+problem = "A museum needs to ship 41 rock specimens. Each box holds at most 6 specimens. What is the smallest number of boxes that can carry them all?"
+attempt = "I divided 41 by 6 and got 6 with a remainder of 5. I dropped the remainder and said 6 boxes."
+tutor1 = "What does the remainder of 5 represent in the museum's shipment?"
+student1 = "Those are five specimens I haven't packed yet."
+tutor2 = "How much room is left in the boxes you already filled?"
+student2 = "All six boxes are full. I still need to pack the five rocks."
+goal1 = "Ask what the remainder means in terms of specimens. Preserve the student's correct division."
+goal2 = "Connect the unpacked specimens to the capacity of the boxes already counted."
+goal3 = "Invite the student to decide how to pack the remaining specimens or check the minimum total capacity. Leave the total of 7 boxes to the student."

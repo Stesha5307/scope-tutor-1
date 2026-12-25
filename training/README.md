@@ -42,11 +42,35 @@ intent, insufficient on its own.
 right-padded batches with the [shifted mask](targets.py). Supply the two
 arrays from `batch_arrays` in [loss.py](loss.py) to `teacher_loss`.
 The second array contains a boolean for each next-token prediction. The
-stock trainer's offset pairs are incompatible. A future batch iterator
-must preserve the actual mask and never truncate targets. Recheck the exact
+stock trainer's offset pairs are incompatible. Recheck the exact
 training prompt and request once frozen. The [Metal test](../scripts/check_teacher_loss.py)
 compares scalar loss and gradients, including zero gradient at masked logit
 positions. Student tokens still supply information to later predictions.
+
+## Batch verification
+
+[The batch iterator](batches.py) consumes records in the caller's order.
+Supply training records from `load_development("train")`, the tokenizer,
+system prompt, common request, batch size, token limit and an audit callback.
+Each teacher turn produces one audit event. Long turns are skipped whole.
+The final batch may be smaller. Stopping early audits only the turns already
+read. `Batch.collate()` returns CPU token and mask lists. `Batch.arrays()`
+produces the MLX inputs. Keep the audit events separate from the model.
+
+After the [initial target audit](../docs/TEACHER_TARGETS.md), run
+`.venv/bin/python -m scripts.check_batches`. This CPU check uses Connect
+and compares each training example with the earlier Hint length plus the
+56-token difference between system prompts. It checks the order, omissions,
+padding and exact decoded teacher text against the original turn.
+
+| Token limit | CPU batch size | Retained | Excluded | Teacher tokens |
+| --- | ---: | ---: | ---: | ---: |
+| 512 | 1 | 3,102 | 6,895 | 52,198 |
+| 1,024 | 3 | 8,985 | 1,012 | 179,548 |
+
+Both covered 722 problem groups and all 1,561 first replies. The larger
+batch exercises padding on CPU only. The proposed training microbatch
+remains one. GPU training memory and optimizer behavior remain unmeasured.
 
 ## Adaptation
 
