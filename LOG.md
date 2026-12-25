@@ -781,3 +781,19 @@ visible. Store private outputs under `results/`.
   uv verified 41 packages. Dataset lock, access journal and the two
   original human ratings unchanged. No split reads, new prompt, training,
   downloads, uploads or prompt freeze. The sixth slot remains available.
+
+## 2026-12-25 — Private GitHub repository
+
+- **23:37–23:40 UTC.** The owner authorized GitHub and incremental pushes.
+  Verified the signed-in account, created a private repository at
+  [Stesha5307/scope-tutor-1](https://github.com/Stesha5307/scope-tutor-1)
+  and configured `origin`. Reviewed all 144 paths and scanned 214 distinct
+  file versions in the 16 existing commits. No flagged credentials or
+  private research files. Only empty placeholders were tracked under
+  data, checkpoints and results.
+- All 183 offline tests passed and the split lock verified. Pushed the
+  original history in six chronological batches ending at `48ae007`,
+  `54d1127`, `1b03772`, `2d377cf`, `eef4172` and `0c44ab1`.
+  Verified the remote commit with `git ls-remote` and set local `main`
+  to track `origin/main`. Updated [the working instructions](AGENTS.md)
+  for future milestone pushes. No training or new data access.
