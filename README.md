@@ -16,7 +16,8 @@ found that the proposed 512-token limit skips many questions asking students
 to explain how quantities relate. A [training data preview](docs/CURATION_FINDINGS.md)
 showed that skipping broad openings and bare greetings would leave 96 of
 722 training problem groups without a first reply. We kept the original
-conversations. The 154-group holdout from the
+conversations. A [comparison of five weighting rules](docs/BALANCE_FINDINGS.md)
+supports testing equal weight per problem group. The 154-group holdout from the
 [MathDial split](docs/DATA.md) remains sealed.
 
 | Arm | Shared 4-bit Qwen3-4B | Specialized system prompt |

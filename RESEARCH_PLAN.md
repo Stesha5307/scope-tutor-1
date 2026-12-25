@@ -148,6 +148,15 @@ Keep the greeting edit experimental. With longer sequences, check how many
 examples come from each problem and each dialogue depth before fixing
 the sampling rule. Record the share of first replies under that rule.
 
+The [weighting comparison](docs/BALANCE_FINDINGS.md) proposes equal weight
+per training group, divided evenly over its eligible teacher replies.
+With Connect at 1,024 tokens this gives 19.1% to first replies and 80.9%
+to follow-ups. Keep uniform reply weights as the reference. No rule has
+been adopted. Before using weights, test loss and gradient scaling on
+synthetic inputs, including incomplete accumulation windows. Recompute
+coverage with frozen B, decide the budget and record the rule before
+adapter training. Keep all model selection independent of the holdout.
+
 - Expand training examples under the [teacher-only contract](training/README.md).
   Compare token spans on synthetic edge cases and at least 30 real training
   examples, including repeated text, Unicode and multi-turn histories.

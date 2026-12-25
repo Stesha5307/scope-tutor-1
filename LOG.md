@@ -463,3 +463,35 @@ visible. Store private outputs under `results/`.
   saved human review digest. Only training records were requested.
   No dialogue exports, optimization, model calls, prompt decisions,
   additional ratings or selection and holdout access.
+
+## 2026-12-25 — Balance between first replies and follow-ups
+
+- **07:29–07:31 UTC.** Started at `ad74cb4`. Verified the split receipt
+  using `.venv/bin/python -m scripts.prepare_data --verify`. Wrote the
+  [comparison plan](docs/BALANCE_PLAN.md) before computing weights.
+  Plan SHA-256
+  `1c477ad04c78f9e061206aae0dde9e1a1b5fb085ac065e7332e5c7c353ff1991`.
+  Specified five rules for a full pass over original teacher replies.
+  Used no new random draws. The prior 30-dialogue sample uses seed 314159.
+- **07:32–07:33 UTC.** Ran `.venv/bin/python -m scripts.audit_balance`
+  twice offline on CPU with Python 3.12.16. Verified both Connect length
+  ledgers and the dialogue audit before comparing exact fractions. Both
+  runs produced identical private summaries under
+  `results/phase4/balance-v1/`, SHA-256
+  `2f8d7cb7f11a7adf789017c40935315e6d8ab8eb1090569ef6b13be25119a78c`.
+  At 512 tokens 590 conversations had only a first reply. At 1,024
+  all 1,561 conversations had a follow-up. Under uniform reply weights
+  the largest of 722 groups counted 18.5 times as much as the smallest
+  at 1,024. Equal group weights gave first replies 19.13% and raised
+  the largest individual coefficient to 6.22 times the uniform one.
+  The [findings](docs/BALANCE_FINDINGS.md) propose checking this rule
+  for feasibility. No training rule or prompt was frozen.
+- **07:33–07:35 UTC.** A separate CPU calculation from earlier length
+  metadata confirmed all five rules' coverage, depth and concentration
+  figures. It did not reassess labels. Checked the report tables, links,
+  19 source hashes and unchanged human review digest. All 104 tests
+  passed with `.venv/bin/python -m unittest discover -s tests -q`.
+  Offline uv verified 41 packages. Only the training stage was read.
+  No rating, prompt, model or training data changes. No model calls,
+  optimization, selection or holdout access. Weighted MLX loss and
+  partial accumulation windows still need synthetic checks.

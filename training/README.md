@@ -80,6 +80,18 @@ and edited histories in memory. It found that the loss of first replies
 can be hidden by counting groups with any eligible reply. Keep the
 preview separate from training.
 
+## Example weights under consideration
+
+The [balance audit](../docs/BALANCE_FINDINGS.md) compares five ways to
+weight the same full pass without changing the batch iterator or MLX loss.
+[balance.py](balance.py) returns exact weights in the order of the eligible
+turns. Supply the complete eligible population at one limit. Recalculating
+within a microbatch of one would give every example the same weight.
+The proposed Group rule gives all replies for a problem group a combined
+weight of `1 / number_of_groups`. Test scaling across optimizer windows and
+verify the correspondence between weights and turns after shuffling before
+using any such rule. No weighted optimizer run has been made.
+
 ## Adaptation
 
 Use MLX affine 4-bit weight quantization, group size 64. This is the MLX
