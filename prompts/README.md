@@ -1,8 +1,11 @@
 # Prompt development
 
-No prompt has been optimized or frozen yet. Version candidates as plain UTF-8
-files here. Keep their search history, hashes, development scores and reasons
-for rejection in the journal. Exclude dataset text and answers.
+Two candidates were registered before the first practice run. The
+[short hint](hint.txt) and [diagnosis](diagnose.txt) instructions use 56
+and 123 system tokens respectively. The [pilot](../docs/PROMPT_PILOT.md)
+also includes the baseline with no system prompt. No winner is frozen.
+Keep candidate files in plain UTF-8, record their hashes and scores in the
+journal and exclude dataset text and answers.
 
 Use the same user message in every arm. Present the problem and visible
 student attempt with neutral labels and a common request such as “Can you check

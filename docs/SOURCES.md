@@ -1,8 +1,8 @@
 # Inputs and attribution
 
 Checked on 2026-12-25 against publisher metadata, licenses and the paper.
-The MathDial source is pinned and verified. The model revision remains a
-candidate. Source data and model weights are excluded from Git.
+Both source revisions and the downloaded files have been verified.
+Source data and model weights are excluded from Git.
 
 | Input | Source commit | License evidence and handling |
 | --- | --- | --- |
@@ -28,8 +28,9 @@ post-trained 4B model with a switch for thinking mode. Here “base” means thi
 unmodified chat-capable checkpoint. The distinct raw `Qwen3-4B-Base` checkpoint
 would change the baseline. The [architecture](https://huggingface.co/Qwen/Qwen3-4B/blob/main/config.json)
 has 36 layers. Pin the tokenizer and template to the same revision as the model.
-Convert the original locally once for all four arms to avoid an untraceable
-change in the underlying weights.
+The [model receipt](../configs/qwen.lock.json) pins the original 11 files
+and identifies the local 4-bit conversion made in Phase 3. All conditions
+share this conversion. Original and working copies retain the license.
 
 ## Study citation
 

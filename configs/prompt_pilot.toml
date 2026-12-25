@@ -1,0 +1,9 @@
+# Exploratory first-response pilot. Subset and exclusions fixed before generation.
+seed = 314159
+sample_groups = 30
+candidates = ["hint", "diagnose"]
+# Positions are 1-based in the deterministic sample. No problem text or IDs here.
+ambiguous = [1, 9, 11, 22]
+correct_work = [5, 23]
+user_request = "Can you check my work?"
+context_limit = 1024

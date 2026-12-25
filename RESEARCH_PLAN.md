@@ -4,8 +4,9 @@ For unseen problem groups, does adding a QLoRA adapter trained on
 MathDial improve Qwen3-4B's next tutoring response beyond a carefully developed,
 frozen prompt?
 
-**Phases 1 and 2 completed on 2026-12-25.** Subsequent phases are proposals.
-No tutoring outcomes are known. Freeze a dated local protocol before testing.
+**Phase 3 in progress.** The initial development pilot exposed a response-length
+problem. No claim about fine-tuning is possible yet. Freeze a dated local
+protocol before testing.
 
 ## What the comparison identifies
 
@@ -81,7 +82,12 @@ Reconcile every source row to exactly one group or an exclusion. Record aggregat
 counts and hashes without printing held-out examples. Test that a development
 loader refuses to open sealed paths. Lock the manifests.
 
-### 3. Validate the model, scoring protocol and prompt — next
+### 3. Validate the model, scoring protocol and prompt — in progress
+
+Verified the real checkpoint and local conversion. Audited 30 practice cases
+and generated replies for 24 eligible problems under all three conditions.
+See [the pilot record](docs/PROMPT_PILOT.md). Keep the initial prompts
+provisional until the length policy and human calibration are resolved.
 
 - After authorization for large weights, verify the source revision and file
   digests, convert once locally and retain the conversion command and checksums.

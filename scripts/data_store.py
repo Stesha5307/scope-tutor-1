@@ -73,14 +73,27 @@ def load_development(stage, *, root=ROOT):
     if stage not in STAGES:
         event(root, "denied_unknown_stage")
         raise PermissionError("choose train, prompt or selection")
-    path = root / SETTINGS["development_dir"] / stage / "records.jsonl"
+    return _read_stage(root, stage, "records.jsonl")
+
+
+def load_prompt_references(*, root=ROOT):
+    """For the separate audit and grading process only. Never pass to generation."""
+    return _read_stage(Path(root).resolve(), "prompt", "references.jsonl")
+
+
+def _read_stage(root, stage, filename):
+    records = stage in STAGES and filename == "records.jsonl"
+    references = stage == "prompt" and filename == "references.jsonl"
+    if not (records or references):
+        raise PermissionError("unavailable data file")
+    path = root / SETTINGS["development_dir"] / stage / filename
     try:
-        expected = pinned_receipt(root)["files"][f"{stage}/records.jsonl"]
+        expected = pinned_receipt(root)["files"][f"{stage}/{filename}"]
         if path.resolve() != path or not path.is_relative_to(root / "data/processed"):
             raise PermissionError("refusing redirected development path")
         if not path.is_file() or path.stat().st_nlink != 1:
             raise PermissionError("expected a regular development file without additional links")
-        event(root, "development_read", stage=stage)
+        event(root, "development_read", stage=stage, file=filename)
         with os.fdopen(os.open(path, os.O_RDONLY | os.O_NOFOLLOW), "rb") as handle:
             raw = handle.read()
         if digest(raw) != expected:

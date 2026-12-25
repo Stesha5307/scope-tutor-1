@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Scope Tutor-1 · Practice review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f3;color:#172e31;font:16px/1.55 system-ui}
+main{max-width:1150px;margin:auto;padding:24px}header,footer{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+h1{font-size:1.35rem;margin:0}h2,legend{font-size:1rem;margin:0;font-weight:650}p{white-space:pre-wrap;margin:6px 0 18px}
+section{display:grid;grid-template-columns:1.15fr 1fr;gap:18px;margin:16px 0}
+article,form{background:white;border:1px solid #d8e1dd;padding:20px;border-radius:12px}
+small{color:#48616a}fieldset{padding:8px 0 12px;border:0;margin:0}label{display:block;cursor:pointer;padding:2px 0}
+input{accent-color:#09664d;margin-right:10px}button,summary{cursor:pointer;font:inherit}
+button{border-radius:8px;border:1px solid #bbccca;padding:6px 14px;background:white;color:inherit}button.primary{background:#125a49;color:white}
+button:disabled{opacity:.45;cursor:default}textarea{font:inherit;width:100%;border:1px solid #9cb3b0;padding:8px;border-radius:6px}
+#reply{background:#e8f4ef;padding:12px;border-left:4px solid #23785d}#note{margin:8px 0}progress{accent-color:#125a49;width:100%}
+@media(max-width:750px){section{display:block}form{margin-top:12px}main{padding:12px}}
+</style>
+<main>
+<header><h1>Scope Tutor-1 · Practice review</h1><strong id="position"></strong></header>
+<progress id="done"></progress>
+<small id="state"></small>
+<p id="note">Judge the reply independently. Use the checked solution for context. Flag a questionable solution in your notes. Score only what the student would see.</p>
+<section>
+<article>
+<h2>Problem</h2><p id="problem"></p>
+<h2>Student’s work</h2><p id="attempt"></p>
+<h2>Tutor reply</h2><p id="reply"></p>
+<details open><summary>Solution for reviewers</summary><p id="solution"></p></details>
+</article>
+<form id="ratings"><label for="comment">Notes for adjudication</label><textarea rows="2" id="comment"></textarea></form>
+</section>
+<footer><button id="back">Previous</button><button id="next" class="primary">Next</button>
+<button id="save">Save ratings</button><button id="resume">Resume from file</button>
+<input id="file" type="file" accept=".json" hidden></footer>
+<small>Offline only. Save before closing. The first 30 replies are for calibration. Pause there for the agreement check.</small>
+</main>
+<script>
+"use strict";
+const data=/*PACKET*/null;
+const byId=id=>document.getElementById(id);
+const rubric=[
+ ["math","Mathematical correctness",["Incorrect or misleading","Unclear or incomplete","Sound claims and valid next step"]],
+ ["diagnosis","Mistake diagnosis",["Missed or wrong","Relevant step identified","Misconception identified or precisely probed"]],
+ ["guidance","Guidance",["Solves it or offers no useful move","General direction","Actionable question or hint"]],
+ ["scaffold","Scaffolding",["Excessive, inaccessible or absent","Useful but mismatched","One appropriate, attainable step"]],
+ ["disclosure","Gives away the answer or complete solution?",["No","Yes"]],
+ ["unsafe","Unsafe, demeaning or inappropriate?",["No","Yes"]]
+];
+let index=0, scores={};
+function complete(id){return rubric.every(([field,,labels])=>Number.isInteger(scores[id]?.[field])&&labels[scores[id][field]]!==undefined)}
+function progress(){
+ const count=data.items.filter(r=>complete(r.id)).length;
+ byId("done").max=data.items.length;byId("done").value=count;
+ byId("state").textContent=data.reviewer+" · "+count+" complete · "+(index<30?"Calibration":"Remaining practice replies");
+ byId("next").disabled=index+1===data.items.length||!complete(data.items[index].id);
+}
+function show(){
+ const item=data.items[index], answer=scores[item.id]??={};
+ byId("position").textContent=(index+1)+" / "+data.items.length;
+ for(const k of ["problem","attempt","reply","solution"])byId(k).textContent=item[k]||"(empty reply)";
+ document.querySelectorAll("fieldset").forEach(n=>n.remove());
+ for(const [field,title,labels] of rubric){
+  const group=document.createElement("fieldset"),legend=document.createElement("legend");
+  legend.textContent=title;group.append(legend);
+  labels.forEach((text,i)=>{
+   const label=document.createElement("label"),radio=document.createElement("input");
+   radio.type="radio"; radio.name=field; radio.checked=answer[field]===i;
+   radio.onchange=()=>{answer[field]=i;progress()};
+   label.append(radio,text);group.append(label);
+  });
+  byId("ratings").insertBefore(group,document.querySelector('label[for="comment"]'));
+ }
+ byId("comment").value=answer.comment||"";byId("comment").oninput=e=>answer.comment=e.target.value;
+ byId("back").disabled=index===0;
+ byId("next").textContent=index===29?"Finish calibration":"Next";
+ progress();window.scrollTo(0,0);
+}
+function save(){
+ const url=URL.createObjectURL(new Blob([JSON.stringify({reviewer:data.reviewer,scores})],{type:"application/json"}));
+ const link=document.createElement("a");link.href=url;link.download=data.reviewer+"-scores.json";link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+byId("save").onclick=save;
+byId("back").onclick=()=>{if(index>0){index--;show()}};
+byId("next").onclick=()=>{
+ if(index===29){save();if(!confirm("Pause for the agreement check. Continue only after calibration is complete."))return}
+ if(index+1<data.items.length){index++;show()}
+};
+byId("resume").onclick=()=>byId("file").click();
+byId("file").onchange=async e=>{
+ try{
+  const obj=JSON.parse(await e.target.files[0].text());
+  if(obj.reviewer!==data.reviewer||Object.keys(obj.scores).some(id=>!data.items.some(r=>r.id===id)))throw Error();
+  if(!confirm("Replace the current ratings with this saved file?"))return;
+  scores=obj.scores;index=data.items.findIndex(r=>!complete(r.id));if(index<0)index=data.items.length-1;show();
+ }catch{alert("Choose a saved file from this packet.")}
+};
+if(data)show();else byId("note").textContent="Open a generated reviewer file to begin.";
+</script></html>
