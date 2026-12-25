@@ -1,8 +1,9 @@
 # Training contract
 
 **No training entry point is enabled.** The [draft pilot](../configs/study.toml)
-is a resource check for a future phase. Confirm the tokenizer and loss on
-synthetic cases before passing any examples to an optimizer.
+is a future resource check. The [offline checks](../docs/TEACHER_TARGETS.md)
+verified template boundaries, teacher-only loss and initial adapter wiring.
+Prompt selection, a decision on training targets and the actual pilot remain open.
 
 ## What receives loss
 
@@ -37,11 +38,15 @@ shifted positions. That can include template suffixes or the first padded token.
 Use an explicit content span and a tested loss. Treat `mask_prompt=true` as
 intent, insufficient on its own.
 
-[targets.py](targets.py) is a small independent reference for synthetic tests.
-It assumes a trusted final role and independently verified content IDs.
-Before optimization, compare the real MLX loss with a manual sum and test
-zero gradient **at masked logit positions** on multi-turn and padded fixtures.
-Student tokens still supply information to later predictions.
+[examples.py](examples.py) verifies the pinned Qwen template and builds
+right-padded batches with the [shifted mask](targets.py). Supply the two
+arrays from `batch_arrays` in [loss.py](loss.py) to `teacher_loss`.
+The second array contains a boolean for each next-token prediction. The
+stock trainer's offset pairs are incompatible. A future batch iterator
+must preserve the actual mask and never truncate targets. Recheck the exact
+training prompt and request once frozen. The [Metal test](../scripts/check_teacher_loss.py)
+compares scalar loss and gradients, including zero gradient at masked logit
+positions. Student tokens still supply information to later predictions.
 
 ## Adaptation
 

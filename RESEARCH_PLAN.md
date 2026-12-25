@@ -118,6 +118,14 @@ outcome, frozen prompt hash, template hash, snapshot and generation parameters.
 
 ### 4. Prove loss correctness and resource feasibility
 
+The [initial checks](docs/TEACHER_TARGETS.md) ran while Phase 3 human
+review was pending. All 9,997 training replies passed structural checks with
+two provisional prompts. The synthetic loss and initial adapter checks passed.
+No optimization has run. Inspect early generic requests and names absent
+from visible work before deciding which teacher targets to use. Recheck
+eligibility after freezing B. Compare 512 and 1,024 tokens if resources
+permit, since the shorter limit strongly favors early turns.
+
 - Expand training examples under the [teacher-only contract](training/README.md).
   Compare token spans on synthetic edge cases and at least 30 real training
   examples, including repeated text, Unicode and multi-turn histories.

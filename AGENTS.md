@@ -28,7 +28,9 @@
   packet contains generated insults and a slur. Warn reviewers first.
   Only a separate audit or grading process may call `load_prompt_references`.
   Keep anonymous packets, answers, reviews and the mapping local and out of Git.
-- Score only the final teacher response content during training. Verify actual
+- Read [the teacher-target checks](docs/TEACHER_TARGETS.md) before preparing
+  training batches. The two audit prompts are provisional. Score only
+  the final teacher response content during training. Verify actual
   token spans, shift, padding and truncation against the real tokenizer and loss.
   Keep gold answers, labels and future text out of model inputs.
 - Keep the A–D comparison paired. Record interventions and deviations. Report

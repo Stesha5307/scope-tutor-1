@@ -297,3 +297,54 @@ visible. Store private outputs under `results/`.
   Tested review navigation and exports with a simulated DOM. Human review
   and full browser testing remain outstanding. No push, external sharing or
   paid service.
+
+## 2026-12-25 — Teacher-only checks while Phase 3 review is open
+
+- Started from `1b03772`. Found no human score exports in the local review
+  folders. Left the prompt decision, reserved practice groups, selection and
+  final test closed. Checked the Phase 2 receipt and permissions with
+  `.venv/bin/python -m scripts.prepare_data --verify`. No training, model
+  download, external sharing or paid services. The [technical record](docs/TEACHER_TARGETS.md)
+  distinguishes the checks from a future resource pilot.
+- **06:24–06:27 UTC.** Reused the locked Qwen3-4B tokenizer and the short
+  user request. Tested the shortest and longest current candidates as
+  sensitivity checks. `.venv/bin/python -m scripts.audit_targets` verified
+  9,997 complete teacher spans, including 35 non-ASCII targets, under each
+  prompt. All 1,561 first replies matched their practice prefixes. Coverage
+  at 512 tokens was 4,187 with Hint and 2,898 with Diagnose. At 1,024 the
+  counts were 9,204 and 8,930. Each covers 722 training groups. No clipping.
+  Reran the audit and matched both private files byte for byte. Under
+  `results/phase4/target-audit/` the summary SHA-256 is
+  `1634a2b1d4a482e09fb56bdf0f7a0c49202dc74605fa8d65417a12f0bf660c2e`
+  and ledger SHA-256 is
+  `ef39b27e6107c99d90e5987f3fac4275188fd22a1e35e210bdd600cd1b1a098c`.
+- **06:31:53–06:31:56 UTC.** `.venv/bin/python -m scripts.check_teacher_loss`
+  ran offline with Metal access outside the sandbox. Same M5 Pro and 24 GiB,
+  macOS 26.6, Python 3.12.16, MLX 0.33.0, MLX-LM 0.32.2, Transformers
+  5.27.1, 4-bit conversion, adapter seed 41. Invented messages only.
+  The compact test gave exactly zero gradient on 259 masked predictions.
+  All 11 teacher targets contributed. Absolute loss error 1.22e-7, maximum
+  gradient error 1.59e-8 and full-vocabulary loss error 4.10e-7 or less
+  against 1e-5 tolerance. Retained all 904 original parameter tensors.
+  Only 655,360 values in the expected 32 adapter tensors were trainable.
+  No logit change at initialization. Zero optimizer updates. No adapter saved.
+  MLX peak 2,783,854,288 bytes, peak process RSS 1,648,361,472 bytes.
+  Available memory estimate 4,091,576,320 bytes. Recheck pressure, swap
+  and headroom before any training pilot. Full training memory, throughput
+  and post-update behavior remain unmeasured. GPU record SHA-256
+  `c1030c1b164a1b0aebc341c77ca1b917f28c7c1f88a2d754ec673c41288f3731`.
+  Audit and GPU receipts include working source hashes from before commit.
+- **06:32–06:34 UTC.** After checking common first words, ran
+  `.venv/bin/python -m scripts.audit_openings` twice. Same training sample
+  of 30 distinct groups, seed 314159, SHA-256
+  `3650884b96cd398b6dd6079e3efca1221bda77c950d1a641c42add279f5fc4ce`.
+  Single AI inspection found 19 general explanation requests, nine
+  step-specific openings and two others. Fourteen included an unintroduced
+  student name. Categories overlap with the name flag. No changes made to
+  the data. Private notes SHA-256
+  `52ce302767b8c841ffa54085e553a4eac179ccd6aea4129d36f10cb35f1a5a72`.
+- All 61 offline unit tests passed. Verified dependency consistency, source
+  and result checksums, group counts, the private access log and local
+  documentation links. Before training, resolve human review, decide how
+  to handle the targets, repeat the checks with the final prompt and
+  validate the full batching and update path.

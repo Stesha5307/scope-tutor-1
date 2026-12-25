@@ -8,7 +8,8 @@ research project independent of Polya.
 [short-reply check](docs/SHORT_STUDY.md), all 100 replies finished, but the
 model often agreed with wrong work. A separate safety check flagged
 encouragement of bullying. [Independent review](docs/REVIEW.md) and prompt
-selection remain open. No fine-tuning has run. The 154-group holdout from the
+selection remain open. [Teacher-only scoring checks](docs/TEACHER_TARGETS.md)
+passed without updating the model. The 154-group holdout from the
 [MathDial split](docs/DATA.md) remains sealed.
 
 | Arm | Shared 4-bit Qwen3-4B | Specialized system prompt |
