@@ -141,6 +141,13 @@ review cues. Before any filtering, specify a versioned policy, quantify
 coverage of initial replies and later context, and repeat the mask audit.
 Keep this content check separate from human calibration and prompt selection.
 
+The [opening policy preview](docs/CURATION_FINDINGS.md) found that skipping
+general requests and bare greetings would remove all first replies from
+96 problem groups even with 1,024 tokens. Retain the original reference.
+Keep the greeting edit experimental. With longer sequences, check how many
+examples come from each problem and each dialogue depth before fixing
+the sampling rule. Record the share of first replies under that rule.
+
 - Expand training examples under the [teacher-only contract](training/README.md).
   Compare token spans on synthetic edge cases and at least 30 real training
   examples, including repeated text, Unicode and multi-turn histories.

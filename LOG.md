@@ -434,3 +434,32 @@ visible. Store private outputs under `results/`.
   model calls on the Mac. No selection or holdout reads. All three
   analysis commands reproduced their saved files with fixed judgments.
   All 81 unit tests passed under the existing Python 3.12.16 environment.
+
+## 2026-12-25 — Preview of training data preparation
+
+- **07:21–07:24 UTC.** Started at `3372196`. Verified the split lock with
+  `.venv/bin/python -m scripts.prepare_data --verify`. Defined an
+  [exploratory comparison](docs/CURATION_PLAN.md) before counting edits.
+  Plan SHA-256
+  `416ae01c7c390df2f5e89657b0ae9e44fad815ddf9435f0be38f284b64080c60`.
+  A training-only flag count found 607 initial addresses to try editing,
+  445 general requests and four bare greetings. The saved reading sample
+  used seed 314159. The full comparison uses every training dialogue.
+- **07:25–07:26 UTC.** Ran `.venv/bin/python -m scripts.preview_curation`
+  twice offline on CPU with Python 3.12.16, Transformers 5.27.1 and the
+  pinned local Qwen3-4B tokenizer. Both runs produced identical results
+  under `results/phase4/curation-v1/`. Summary SHA-256
+  `b7fe85c0e2b0f0e281a1e6ffd28bfa501a2d2449053ea024f10f67483f48e368`.
+  Verified 9,997 paired examples, original lengths and shifted teacher
+  masks with provisional Connect. At 1,024 tokens the original retained
+  8,985 replies. Editing only the greeting retained 8,988. Also skipping
+  449 opening targets retained 8,539 but reduced first-reply coverage
+  from 722 to 626 groups. Later teacher turns repeated the removed word
+  in 56 conversations. [Findings](docs/CURATION_FINDINGS.md) support
+  preserving the original reference and checking example weighting next.
+- **07:27 UTC.** All 93 tests passed with
+  `.venv/bin/python -m unittest discover -s tests -q`. The offline uv
+  check passed for 41 packages. Verified the split lock and unchanged
+  saved human review digest. Only training records were requested.
+  No dialogue exports, optimization, model calls, prompt decisions,
+  additional ratings or selection and holdout access.

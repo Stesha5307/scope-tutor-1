@@ -75,6 +75,10 @@ remains one. GPU training memory and optimizer behavior remain unmeasured.
 The [dialogue audit](../docs/DIALOGUE_FINDINGS.md) measures which kinds of
 teacher invitations survive those limits. [Opening flags](opening_flags.py)
 are used for analysis only. They have no effect on the batch iterator.
+The [opening policy preview](../docs/CURATION_FINDINGS.md) pairs original
+and edited histories in memory. It found that the loss of first replies
+can be hidden by counting groups with any eligible reply. Keep the
+preview separate from training.
 
 ## Adaptation
 
