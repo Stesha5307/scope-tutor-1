@@ -24,8 +24,10 @@ supports testing equal weight per problem group. The [synthetic GPU check](docs/
 verified this calculation, including uneven final batches. A [four-step
 optimizer rehearsal](docs/TOY_UPDATES.md) passed twice on an invented layer
 after enabling full float32 matrix calculations. The default failed the
-accuracy check. Available memory was below the [proposed pilot target](docs/ENVIRONMENT.md#first-pilot-budget).
-Qwen fine-tuning has not started.
+accuracy check. The [resource pilot preview](docs/RESOURCE_PILOT.md)
+verified 32 teacher replies across 32 training problems. The live memory
+check stopped below the proposed 10 GiB starting target. Qwen fine-tuning
+remains disabled.
 
 | Arm | Shared 4-bit Qwen3-4B | Specialized system prompt |
 | --- | --- | --- |

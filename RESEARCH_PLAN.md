@@ -125,7 +125,7 @@ outcome, frozen prompt hash, template hash, snapshot and generation parameters.
 The [initial checks](docs/TEACHER_TARGETS.md) ran while Phase 3 human
 review was pending. All 9,997 training replies passed structural checks with
 two provisional prompts. The synthetic loss and initial adapter checks passed.
-No optimization has run. Inspect early generic requests and names absent
+No Qwen optimization has run. Inspect early generic requests and names absent
 from visible work before deciding which teacher targets to use. Recheck
 eligibility after freezing B. Compare 512 and 1,024 tokens if resources
 permit, since the shorter limit strongly favors early turns.
@@ -166,6 +166,14 @@ calculations. Record the precision setting and dtypes before a Qwen
 pilot and keep comparable operations consistent between arms. Verify
 the choice on the actual model. The synthetic run does not satisfy the
 Phase 4 exit criterion. Memory readings were below the planned headroom.
+
+The [resource pilot preview](docs/RESOURCE_PILOT.md) verified a deterministic
+32-example workload, spanning 282–512 tokens with the provisional prompt.
+The controller passed simulated stop tests. Live memory readings blocked
+entry. The real driver, frozen prompt and authorized Qwen pilot remain
+open. Use the [pilot protocol](docs/RESOURCE_PILOT_PLAN.md) and record
+any revisions before starting. Do not use this deliberately length-ordered
+workload for model selection or general throughput estimates.
 
 - Expand training examples under the [teacher-only contract](training/README.md).
   Compare token spans on synthetic edge cases and at least 30 real training

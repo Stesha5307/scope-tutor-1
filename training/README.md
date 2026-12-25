@@ -107,6 +107,33 @@ Mac failed the first-step comparison. Full float32 matrix calculations
 passed with the same bounds. Log the precision setting, dtypes and all
 optimizer options explicitly before any real run.
 
+## Resource pilot preparation
+
+The [pilot plan](../docs/RESOURCE_PILOT_PLAN.md) and [preview](../docs/RESOURCE_PILOT.md)
+describe the disabled four-update check. [pilot_workload.py](pilot_workload.py)
+chooses a fixed length range from audited complete turns. The resource
+trial uses 1/8 per reply. A single later reply can represent a group in
+this sample. Do not pass this subset to the full-pass weighting function,
+which expects the opening of every conversation.
+
+[pilot_guard.py](pilot_guard.py) accepts a driver with four callbacks.
+Only the [tests](../tests/test_pilot_guard.py) supply one today.
+
+- `load()` verifies identities and returns trainable tensor count,
+  trainable parameter count and frozen tensor count.
+- `accumulate(item)` checks the turn binding, computes the contribution
+  and returns loss, target token count and whether gradients are finite.
+- `update()` applies a single summed window and returns the completed
+  index and finite checks for the parameters and optimizer moments.
+- `verify()` returns whether frozen tensors match, whether the adapter
+  changed and the maximum absolute logit difference after reload.
+
+Synchronize each operation before returning. Supply the cumulative MLX
+peak to a fresh guard. Do not reset the peak between readings. The caller
+must persist the trace and progress counts even on failure, discard
+pending gradients and release resources. The separate memory command
+is read-only and its results cannot be reused for entry.
+
 ## Adaptation
 
 Use MLX affine 4-bit weight quantization, group size 64. This is the MLX

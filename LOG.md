@@ -576,3 +576,38 @@ visible. Store private outputs under `results/`.
   verified 41 packages. Verified both reports, source digests, unchanged
   access log and reviews. No temporary model files remain. No MathDial
   reads, Qwen updates, prompt selection or holdout access.
+
+## 2026-12-25 — Four-update resource pilot preparation
+
+- **10:36–10:39 UTC.** Started at `21d7a30`. Verified the split lock.
+  Native `.venv/bin/python -m scripts.check_headroom` measured 6.97–7.18
+  GiB available, pressure codes 1/1/1 and flat swap. Report SHA-256
+  `60a80774a4229916a3045a6610ce77bfc583609ae130d46fc657934715b51fe3`.
+  Specified the [resource protocol](docs/RESOURCE_PILOT_PLAN.md) before
+  selection. Verified Apple's pressure flags and MLX's advisory memory
+  limit using the sources linked there. Protocol SHA-256
+  `22da60cd9b487c64b834f0cbfc92c8a4af839599a08f15e74b3c10a7f9a015ed`.
+- **10:41 and 20:43 UTC.** Ran `.venv/bin/python -m scripts.prepare_pilot`
+  twice using Python 3.12.16 and local Transformers 5.27.1 on CPU.
+  Used only the training reader and original Connect targets. Seed 41,
+  32 distinct groups, 15 openings, 17 follow-ups. Re-rendered 13,026
+  tokens including 534 teacher targets. Verified masks, complete
+  lengths and exact target text. Both runs matched the ordered digest
+  `fe2bdf55aee3cd38e378a2708cfb059e3430ae93af3228cb92d08fe59f860eaa`.
+  Preview SHA-256
+  `4ea149d9b98a49339bbaffdd6fbd0653321e5b86bb539351213430c2dfb813a7`.
+- **20:52 UTC.** Native `.venv/bin/python -m scripts.pilot_readiness`
+  on macOS 26.6 with psutil 7.2.2 stopped with exit code 2 before
+  loading. Three available-memory estimates were 3.96, 4.13 and 4.14
+  GiB, all below 10 GiB. Pressure codes 2/2/2 also indicated warnings.
+  Swap used fell by 8 MiB overall. Entry report SHA-256
+  `1e839eb07b8538104bcca3079ef41d6e55218973cab217b6ac77046cbe3247b2`.
+- **20:53 UTC.** All 150 tests passed with
+  `.venv/bin/python -m unittest discover -s tests -q`. Confirmed
+  simulated stops on failed telemetry, invalid calculations and resource
+  thresholds, including before updates. Offline uv verified 41 packages.
+  Verified both sets of source hashes, lock and unchanged human review
+  digest. [Readiness and limitations](docs/RESOURCE_PILOT.md) record
+  that only simulated operations exercise the controller. No Qwen
+  weight loads, optimizer updates, prompt decisions or validation and
+  holdout reads. The real pilot remains disabled.

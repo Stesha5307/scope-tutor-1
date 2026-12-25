@@ -50,6 +50,10 @@ compares the full result to known values.
 
 ## First pilot budget
 
+The [pilot preview](RESOURCE_PILOT.md) includes updated Mac readings
+and verified example lengths. Run `.venv/bin/python -m scripts.pilot_readiness`
+in a native session for a fresh entry check. It cannot start a model.
+
 Use the [proposed pilot](../configs/study.toml) only after the data, template and
 mask checks in the roadmap. Four billion weights at four bits need about
 1.86 GiB for the packed values alone. Scales, biases, other tensors, activations,
