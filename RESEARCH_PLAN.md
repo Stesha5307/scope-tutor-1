@@ -99,9 +99,13 @@ checks this behavior separately from the first-response primary analysis.
 
 The [paired practice analysis](docs/PROMPT_COMPARISON.md) found that Hint
 and Probe each passed six of the same 20 problems, with two passes in
-common. Prioritize checking Probe's mathematical reliability on invented
-matched correct and incorrect submissions. Retain all earlier candidates
-and reserve the sixth slot. No prompt is eligible for a freeze yet.
+common. On [invented arithmetic pairs](docs/ARITHMETIC_FINDINGS.md),
+Probe avoided explicit approval of wrong work but disclosed the result in
+seven of 12 such replies. It suggested a specific check without disclosure
+three times. In all three it used the same wording for correct work except
+for the submitted number. Next, vary the student's reasoning while holding
+the wrong answer fixed. Retain all earlier candidates and reserve the
+sixth slot. No prompt is eligible for a freeze yet.
 
 Use [independent review](docs/REVIEW.md) on the short replies. Retain the
 earlier long-reply packets separately. A two-sentence request limits the

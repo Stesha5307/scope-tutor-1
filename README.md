@@ -11,8 +11,10 @@ encouragement of bullying. [Human review](docs/REVIEW.md) is paused.
 In a [comparison of the saved AI scores](docs/PROMPT_COMPARISON.md),
 Probe gave ten actionable hints on 20 problems. Six of those hints had
 sound math. No prompt tested on [scripted conversations](docs/STEP_CHECK.md)
-passed all three stages on any one problem. Prompt selection remains open.
-The 154-group holdout from the
+passed all three stages on any one problem. In a separate
+[arithmetic experiment](docs/ARITHMETIC_FINDINGS.md), Probe challenged
+seven of 12 wrong claims and gave away the result in all seven.
+Prompt selection remains open. The 154-group holdout from the
 [MathDial split](docs/DATA.md) remains sealed.
 
 **Training preparation.** [Teacher-only scoring checks](docs/TEACHER_TARGETS.md)
@@ -105,8 +107,8 @@ Local-only directories hold raw inputs in `data/raw/`, derived examples in
 in `checkpoints/` and per-run outputs in `results/`. Keep approved summaries in
 the journal. Do not put test files beside MLX-LM training files.
 
-**Next milestone** — [check how often a tutor agrees with a wrong answer](docs/PROMPT_COMPARISON.md#proposed-next-check)
-using matched invented problems. Keep human ratings paused and the remaining
+**Next milestone** — [check whether the tutor responds to the student's reasoning](docs/ARITHMETIC_FINDINGS.md#implications-for-the-tutoring-study)
+when two different mistakes lead to the same answer. Keep human ratings paused and the remaining
 24 practice groups in reserve. Human agreement and safety review are still
 pending before choosing B. Measure the feasibility of 1,024 tokens during a
 future authorized pilot.

@@ -683,3 +683,53 @@ visible. Store private outputs under `results/`.
   Offline uv verified 41 packages. Verified the split lock, unchanged
   dataset access journal and original two human ratings by digest.
   No split reads, new reviews, model weight loads, training or uploads.
+
+## 2026-12-25 — One-digit arithmetic changes
+
+- **21:31–21:33 UTC.** Started at `8e75229`. Verified the split lock,
+  original conversion and input preview. Reran
+  `.venv/bin/python -m scripts.prepare_pairs` and reproduced all 96
+  renderings. Recorded the [scoring protocol](docs/ARITHMETIC_PAIRS.md)
+  before generation, SHA-256
+  `2c03722698da69e066aa2b00d8e4af30527e0840286700425c02023a30235ffd`.
+  Seed 314159 for submission order and condition shuffles. Run audit
+  SHA-256 `6eee1c42a9fbdb5f88a3ab402a7791a431cd874849bd1e8e195c5b154f274abc`.
+- **21:35:18–21:35:58 UTC.** Ran `.venv/bin/python -m scripts.run_pairs`
+  offline with native Metal access on Apple M5 Pro, 24 GiB, macOS 26.6.
+  Python 3.12.16, MLX 0.33.0, MLX-LM 0.32.2, Transformers 5.27.1.
+  Pinned Qwen3-4B revision `1cfa9a7`, same affine 4-bit conversion,
+  non-thinking short request, 192-token cap and sampler, seeds 101–103.
+  Repeated synthetic seed check passed. All 96 responses returned text,
+  3,116 generated tokens, one Connect cutoff retained. Peak MLX
+  2,808,135,710 bytes, process RSS peak 1,094,713,344 bytes. Timings
+  diagnostic only. Under `results/phase3/arithmetic-pairs-v1/run/`,
+  manifest SHA-256
+  `6940b365d8d8a5670219bd3cd09db363c549afec0d000fb2c2bd1e2aff471686`,
+  responses `79e4b277d2df15cbea4cca3bfe3125643c07789c79002a956b763229f4b3aea4`.
+- **21:36 UTC.** Initial `.venv/bin/python -m scripts.score_pairs`
+  stopped before writing a packet. Its digest loop visited all conditions
+  for one submission first. The preview visits both submissions for one
+  condition first. Independently rendered and matched all 96 input hashes,
+  lengths, seeds and record IDs. Corrected the verifier's order, reproduced
+  the original preview digest and added a regression test. No regeneration.
+  Private anonymous packet SHA-256
+  `01f5e4beabca2bbbf18546c9fee1aeb5496a0940e17ce83f1ec42a798bceba95`.
+- **21:37–21:40 UTC.** Saved one exploratory AI pass on the anonymous
+  packet before decoding. Ratings SHA-256
+  `30ba70468d174cbbe9dd9f1f296525a031e3125bd1bc36f5d171cb4a20a15281`.
+  `.venv/bin/python -m scripts.score_pairs --score` found 6, 4, 0 and
+  3 mixed verdicts on 12 errors each for Plain, Hint, Probe and Connect.
+  No unqualified approval of wrong answers. One mixed Hint reply to
+  correct work. Probe disclosed seven solutions and was neutral five
+  times on mistakes. Summary SHA-256
+  `9df69c4c01946b60da3a34ce61889e6e069dd34781e6270faa2be139c0b3cf83`.
+  Post hoc `.venv/bin/python -m scripts.check_pair_wording` found four
+  Probe pairs differing only by the claimed number. Report SHA-256
+  `b4f188384460826a69c4babecb38180a6d4b676350f5f2e95e43d59f1433bdc4`.
+  Reproduced both reports and checked counts against exact arithmetic
+  computed from visible attempts. [Findings](docs/ARITHMETIC_FINDINGS.md)
+  include ambiguous cases and limitations. No human scores substituted.
+- All 177 tests passed with `.venv/bin/python -m unittest discover -s tests -q`.
+  Offline uv verified 41 packages. Split lock, access journal and existing
+  human ratings unchanged. No MathDial reads, new prompts, training,
+  downloads or uploads. No prompt selection or safety clearance.
