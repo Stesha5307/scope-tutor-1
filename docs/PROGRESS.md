@@ -14,6 +14,7 @@ dialogues than it does with a strong prompt alone? The answer is still open.
 | [Training preparation](TEACHER_TARGETS.md) | We checked 9,997 teacher replies and verified that only the intended teacher words contribute to training. A 512-token limit excludes many later turns. We tested the optimizer, memory stops and adapter reload. |
 | [First small training trial](ADAPTER_FINDINGS.md) | Four updates on 32 teacher replies left the base weights unchanged. On 24 familiar problems, Probe alone passed 6 times and Probe with the adapter passed 5 times. Nineteen replies matched word for word. |
 | [Second look at the scores](APPROVAL_FINDINGS.md) | Neither tutor checked the first error on 15 of 24 problems. The same AI reviewer found the same false approvals but changed two pass decisions per tutor. We need independent review before drawing firm conclusions. |
+| [Latest diagnostic](QUANTITY_FINDINGS.md) | Across 108 replies to six invented problems, the tutor addressed a wrong operation in 35 of 36 replies. It addressed a student's label swap in only 13 of 36. Probe's outcome changed in 10 of 18 comparisons when we rephrased the same work. |
 
 The [main comparison](../RESEARCH_PLAN.md) will test both the original and
 fine-tuned model with and without the same frozen prompt. Prompt selection

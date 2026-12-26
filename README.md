@@ -5,9 +5,10 @@ tutor response to a student working on a held-out math problem. This is a local
 research project independent of Polya.
 
 See the [short project summary](docs/PROGRESS.md) for completed work and
-open questions. The [quantity check](docs/QUANTITY_PLAN.md) tests whether
-the tutor changes its next question when a student swaps two quantities,
-chooses the wrong operation or already has a valid plan.
+open questions. In the [latest check](docs/QUANTITY_FINDINGS.md), the tutor
+addressed a wrong operation in 35 of 36 replies. It addressed a student's
+label swap in 13 of 36. These replies cover six invented problems under
+three prompts.
 
 **First exploratory result.** In a [local trial](docs/ADAPTER_FINDINGS.md),
 the Mac completed four training updates on 32 MathDial teacher replies.
@@ -138,6 +139,7 @@ the journal. Do not put test files beside MLX-LM training files.
 
 **Next milestone** — have two people independently score the first 30
 practice replies and check their agreement. Keep the 24 unscreened groups
-in reserve. Check sensitivity to rephrasing on invented problems. Complete
-the separate safety review before choosing B. Measure the feasibility of
+in reserve. Investigate the sensitivity to wording observed on invented
+problems. Complete the separate safety review before choosing B.
+Measure the feasibility of
 1,024 tokens during a future authorized pilot.
