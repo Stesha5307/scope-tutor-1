@@ -45,7 +45,7 @@ December 26 in India. Each row covers three observations two seconds apart.
 | 20:52 | 3.96–4.14 GiB | 2, 2, 2 | −8 MiB | Blocked |
 
 The starting target is at least 10 GiB available in all three readings,
-normal pressure and no successive swap increases. The most recent check
+normal pressure and no successive swap increases. The 20:52 check
 stopped at the available-memory condition. All three pressure readings
 also indicated a warning under the [Apple code mapping](RESOURCE_PILOT_PLAN.md#proposed-safety-checks).
 These system-wide measurements can change. They do not establish whether
@@ -65,8 +65,8 @@ The [controller](../training/pilot_guard.py) checks resources between
 operations. It cannot interrupt an allocation already in progress. The
 [driver rehearsal](QWEN_LOOP.md) later tested a disposable transformer
 with simulated host readings. The subsequent [Probe launcher](ADAPTER_TRIAL.md)
-has passed CPU checks and remains disabled for updates.
-The full model's training throughput and peak remain unmeasured.
+measured [4B throughput and peak memory](ADAPTER_FINDINGS.md) on a
+different sample. The Connect workload described here remains unmeasured.
 
 ## Repeat locally
 

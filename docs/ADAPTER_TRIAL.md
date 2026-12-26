@@ -1,8 +1,9 @@
 # Qwen3-4B exploratory adapter trial
 
-**CPU checks passed. No real updates have run.** The launcher connects
-the [proposed Probe comparison](EXPLORATORY_COMPARISON.md) to the local
-4-bit model and the [guarded loop](QWEN_LOOP.md). It covers the small
+**One four-update trial completed on 2026-12-26.** Updates are disabled
+again. See the [results and limitations](ADAPTER_FINDINGS.md).
+The launcher connects the [Probe comparison plan](EXPLORATORY_COMPARISON.md)
+to the local 4-bit model and the [guarded loop](QWEN_LOOP.md). It covers the small
 training step only. It has no inference comparison, rater or test-set
 access. The separate main study remains disabled.
 
@@ -33,7 +34,7 @@ the original preview. The check reproduced 13,010 sequence tokens,
 including 769 final teacher tokens. It needs the original private
 preview and conversion receipts. It never downloads a missing artifact.
 
-## Limits of a later run
+## Trial limits
 
 The [trial setting](../configs/adapter_trial.toml) keeps updates off.
 An explicitly authorized exploratory run would require both enabling
@@ -84,5 +85,6 @@ file digests before using it. A stopped run is ineligible for comparison.
 
 [Offline tests](../tests/test_adapter_trial.py) exercise the launcher
 with disposable fixtures and simulated measurements, including a failed
-reload and a last-minute memory stop. The actual 4B update, hardware
-behavior and adapter reload still require verification on the Mac.
+reload and a last-minute memory stop. In the authorized 4B trial on
+the Mac, the original weights stayed unchanged and the reloaded adapter
+reproduced the verification logits exactly.

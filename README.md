@@ -4,6 +4,13 @@ HQScope is testing whether fine-tuning Qwen3-4B on MathDial improves the next
 tutor response to a student working on a held-out math problem. This is a local
 research project independent of Polya.
 
+**First exploratory result.** In a [local trial](docs/ADAPTER_FINDINGS.md),
+the Mac completed four training updates on 32 MathDial teacher replies.
+On 24 familiar practice problems, the prompt alone passed 6 and the same
+prompt with the adapter passed 5. Nineteen replies were identical. One AI
+reviewer scored the replies with model labels hidden. This small difference
+leaves the main question about unseen problems open. Training is off again.
+
 **Phase 3 in progress.** Qwen3-4B runs on the local Mac. In a
 [short-reply check](docs/SHORT_STUDY.md), all 100 replies finished, but the
 model often agreed with wrong work. A separate safety check flagged
@@ -35,13 +42,11 @@ after enabling full float32 matrix calculations. The default failed the
 accuracy check. The [resource pilot preview](docs/RESOURCE_PILOT.md)
 verified 32 teacher replies across 32 training problems. A [two-layer
 Qwen3 rehearsal](docs/QWEN_LOOP.md) tested the guarded loop, including
-an interrupted update and an exact adapter reload. A separate live
-memory check stopped below the proposed 10 GiB starting target.
-For a [possible comparison using Probe](docs/EXPLORATORY_COMPARISON.md),
-we verified 32 training examples and 24 previously screened practice
-problems with no overlap. The [exploratory adapter launcher](docs/ADAPTER_TRIAL.md)
-reproduced the training examples and teacher masks on CPU. Qwen3-4B
-updates remain disabled.
+an interrupted update and an exact adapter reload. For the separate
+[Probe comparison](docs/EXPLORATORY_COMPARISON.md) we checked that the
+training and practice problems were disjoint. The [4B launcher](docs/ADAPTER_TRIAL.md)
+passed the 10 GiB memory check, preserved the base model and verified
+the saved adapter on reload.
 
 | Arm | Shared 4-bit Qwen3-4B | Specialized system prompt |
 | --- | --- | --- |

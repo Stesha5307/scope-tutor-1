@@ -49,11 +49,11 @@ check](RESOURCE_PILOT.md#host-readings) for the 4B model remains separate.
 
 The generic driver accepts a fresh-model factory and validated batches.
 This rehearsal used the two-layer random model and invented inputs.
-The later [4B launcher](ADAPTER_TRIAL.md) has passed input checks only.
-A future authorized run needs a verified local factory, frozen prompt,
-rechecked training batches, live host measurements, a persistent failure
-log and a decision about full-model training settings. The review remains
-paused and the test split stays sealed.
+The later [4B launcher](ADAPTER_TRIAL.md) completed a separate
+[exploratory trial](ADAPTER_FINDINGS.md) with live memory checks and
+an exact adapter reload. Main study training still requires a frozen
+prompt, rechecked batches, agreed settings and authorization. The
+review remains paused and the test split stays sealed.
 
 ## Local verification
 

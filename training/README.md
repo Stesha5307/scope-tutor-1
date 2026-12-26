@@ -72,8 +72,9 @@ padding and exact decoded teacher text against the original turn.
 
 Both covered 722 problem groups and all 1,561 first replies. The larger
 batch exercises padding on CPU only. The proposed training microbatch
-remains one. GPU training memory and optimizer behavior on the 4B model
-remain unmeasured.
+remains one. The [four-update 4B trial](../docs/ADAPTER_FINDINGS.md)
+measured memory with Probe and a 512-token cap. The larger token limit and
+the Connect workload still need separate measurements.
 
 The [dialogue audit](../docs/DIALOGUE_FINDINGS.md) measures which kinds of
 teacher invitations survive those limits. [Opening flags](opening_flags.py)

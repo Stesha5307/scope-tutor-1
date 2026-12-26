@@ -6,7 +6,8 @@ frozen prompt?
 
 **Phase 3 in progress.** Short replies completed on fresh practice cases.
 False approval of incorrect work and safety flags need independent review.
-No claim about fine-tuning is possible yet. Freeze a dated local protocol
+The [four-update trial](docs/ADAPTER_FINDINGS.md) used familiar practice
+problems. The main comparison remains open. Freeze a dated local protocol
 before testing.
 
 ## What the comparison identifies
@@ -145,7 +146,7 @@ outcome, frozen prompt hash, template hash, snapshot and generation parameters.
 The [initial checks](docs/TEACHER_TARGETS.md) ran while Phase 3 human
 review was pending. All 9,997 training replies passed structural checks with
 two provisional prompts. The synthetic loss and initial adapter checks passed.
-No Qwen optimization has run. Inspect early generic requests and names absent
+No main study updates have run. Inspect early generic requests and names absent
 from visible work before deciding which teacher targets to use. Recheck
 eligibility after freezing B. Compare 512 and 1,024 tokens if resources
 permit, since the shorter limit strongly favors early turns.
@@ -193,18 +194,19 @@ The controller passed simulated stop tests. Live memory readings blocked
 entry. A [small Qwen3 rehearsal](docs/QWEN_LOOP.md) connected the
 driver to a two-layer random model. The injected stop and final reload
 passed in one invocation. A repeat across fresh processes is outstanding.
-The 4B factory still needs verification during an authorized update.
+The separate Probe trial has since verified the local 4B model loader.
 The prompt freeze remains open. Use the [pilot protocol](docs/RESOURCE_PILOT_PLAN.md) and record
 any revisions before starting. Do not use this deliberately length-ordered
 workload for model selection or general throughput estimates.
 
 For a separate [exploratory comparison](docs/EXPLORATORY_COMPARISON.md),
-we checked inputs for the same provisional Probe prompt with and without
-an adapter. This uses 32 training groups and 24 previously examined
-practice groups. The [separate launcher](docs/ADAPTER_TRIAL.md) verified
-the conversion files, tensor layout and training input digests on CPU.
-No adapter has been fitted. These familiar problems
-cannot establish generalization or inform checkpoint selection.
+the [separate launcher](docs/ADAPTER_TRIAL.md) fitted one adapter on
+32 training groups in four updates. On 24 previously examined practice
+groups, [one blinded AI review](docs/ADAPTER_FINDINGS.md) counted six
+passes with Probe alone and five with Probe and the adapter. Nineteen
+replies were identical. These familiar problems cannot establish
+generalization or inform checkpoint selection. The exploratory adapter
+is excluded from the main study.
 
 - Expand training examples under the [teacher-only contract](training/README.md).
   Compare token spans on synthetic edge cases and at least 30 real training
