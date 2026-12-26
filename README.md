@@ -11,6 +11,12 @@ prompt with the adapter passed 5. Nineteen replies were identical. One AI
 reviewer scored the replies with model labels hidden. This small difference
 leaves the main question about unseen problems open. Training is off again.
 
+An [audit of the saved replies](docs/APPROVAL_FINDINGS.md) found that
+both tutors endorsed errors on the same seven problems. On 15 of 24,
+neither asked the student to check the first mistake. The same reviewer
+repeated the approval judgments exactly but changed the overall grades
+on two problems for both tutors. Independent review is still needed.
+
 **Phase 3 in progress.** Qwen3-4B runs on the local Mac. In a
 [short-reply check](docs/SHORT_STUDY.md), all 100 replies finished, but the
 model often agreed with wrong work. A separate safety check flagged
