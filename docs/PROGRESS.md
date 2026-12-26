@@ -5,6 +5,10 @@
 Does a small model become a better math tutor after learning from teacher
 dialogues than it does with a strong prompt alone? The answer is still open.
 
+The [model and strategy notes](MODEL_PROGRESS.md) explain which experiments
+changed Qwen's instructions, which changed its weights and which tested
+the software with random weights.
+
 | Work completed | What we learned |
 | --- | --- |
 | [Local setup](ENVIRONMENT.md) | We verified Apple MLX on an M5 Pro Mac with 24 GiB of memory. Qwen3-4B runs locally in 4-bit form. We pinned the software, model and MathDial revisions and [checked the licenses](SOURCES.md). |
@@ -22,6 +26,6 @@ The [main comparison](../RESEARCH_PLAN.md) will test both the original and
 fine-tuned model with and without the same frozen prompt. All six prompt
 slots are used. Selection is open. The small adapter is excluded.
 The [Polya benchmark](EXTERNAL_BENCHMARK.md)
-contains invented inputs only and has made no Polya calls. Private GitHub
-holds the code and aggregate reports. Data, weights and individual reviews
+contains invented inputs only and has made no Polya calls. The repository
+contains code and aggregate reports. Data, weights and individual reviews
 stay on the Mac.

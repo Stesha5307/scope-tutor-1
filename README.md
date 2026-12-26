@@ -4,8 +4,13 @@ HQScope is testing whether fine-tuning Qwen3-4B on MathDial improves the next
 tutor response to a student working on a held-out math problem. This is a local
 research project independent of Polya.
 
-See the [short project summary](docs/PROGRESS.md) for completed work and
-open questions. In the [six-prompt comparison](docs/GUIDE_FINDINGS.md),
+Start with the [model and strategy notes](docs/MODEL_PROGRESS.md) for
+what we tested, the evidence for each approach and the decisions still
+open. The [project summary](docs/PROGRESS.md) links each experiment.
+The repository contains code, synthetic exercises and aggregate results.
+Datasets, weights, checkpoints, individual outputs and reviews stay local.
+
+In the [six-prompt comparison](docs/GUIDE_FINDINGS.md),
 Guide passed 5 of 12 checks on four invented problems. It kept asking
 for reasons after the student had explained a correct plan. Hint helped
 at that point on three of four problems. One AI reviewer graded the

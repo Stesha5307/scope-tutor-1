@@ -1,11 +1,13 @@
 # Working on Scope Tutor-1
 
 - Run research locally. Keep Polya, production data and integration code out.
-  Keep the GitHub repository private. Do not publish examples, enable remote
-  experiment tracking or use paid services without approval.
-- Commit and push each verified milestone to the private GitHub repository
+  Treat every push as public. Share code, invented exercises, protocols and
+  aggregate reports. Keep source dialogues and private journal entries local.
+  Do not enable remote experiment tracking or use paid services without approval.
+- Commit and push each verified milestone to the GitHub repository
   `Stesha5307/scope-tutor-1` on `origin/main`. Run relevant tests, stage
-  intended files by name and inspect the staged diff and outgoing commits.
+  intended files by name and inspect the staged diff and outgoing commits,
+  including author and committer metadata.
   Keep datasets, weights, private reviews, individual outputs and secrets
   local. Push with `git push origin main` and verify the remote commit.
   Preserve history and reconcile divergence without force-pushing.
