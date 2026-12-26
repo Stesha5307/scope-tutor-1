@@ -32,6 +32,11 @@ absent from our training and development problem groups. GSM8K problems may
 have appeared in pretraining. MathDial uses simulated students. This study
 can assess tutor responses, with no direct measurement of student learning.
 
+The [offline Polya benchmark](docs/EXTERNAL_BENCHMARK.md) asks a separate
+question about tutoring systems on invented problems. External system E
+stays outside the A–D study, prompt selection and checkpoint selection.
+Keep its results separate even if the systems see identical student text.
+
 ## Phases and exit criteria
 
 ### 1. Establish the local environment — complete

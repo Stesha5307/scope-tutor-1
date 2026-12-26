@@ -52,6 +52,11 @@ The main comparison is **C minus B**. A and D help identify how much each
 model relies on the prompt. The [research plan](RESEARCH_PLAN.md) defines what
 “unseen” means and how to handle overlap in MathDial.
 
+**Separate offline benchmark.** The [Polya comparison](docs/EXTERNAL_BENCHMARK.md)
+has 24 synthetic student messages matched to 96 archived Qwen replies.
+No Polya calls or scores are part of preparation. The comparison stays
+outside the four study arms and uses no student records or MathDial examples.
+
 ## Reproduce Phase 1
 
 From the repository root on an Apple silicon Mac with macOS 15 or newer, use
