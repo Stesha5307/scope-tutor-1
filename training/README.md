@@ -4,6 +4,8 @@
 is a future resource check. The [offline checks](../docs/TEACHER_TARGETS.md)
 verified template boundaries, teacher-only loss and initial adapter wiring.
 Prompt selection, a decision on training targets and the actual pilot remain open.
+For the separate Probe experiment, see the [4B launcher](../docs/ADAPTER_TRIAL.md).
+Its default command verifies inputs on CPU and has no update step.
 
 ## What receives loss
 

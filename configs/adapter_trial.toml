@@ -1,0 +1,4 @@
+# Separate exploratory Probe trial. The A–D study stays disabled.
+# Leave updates off unless the owner explicitly authorizes this small run.
+enable_updates = false
+preview_sha256 = "5efcc8c3766587c38715f868af5deab1eda749d0a904b133c00229f91b426b18"

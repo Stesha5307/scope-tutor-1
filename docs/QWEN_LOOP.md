@@ -48,8 +48,8 @@ predict how much memory the full model will need. The [live entry
 check](RESOURCE_PILOT.md#host-readings) for the 4B model remains separate.
 
 The generic driver accepts a fresh-model factory and validated batches.
-The only executable wiring supplies the two-layer random model and
-invented inputs. No command loads the real 4B checkpoint for training.
+This rehearsal used the two-layer random model and invented inputs.
+The later [4B launcher](ADAPTER_TRIAL.md) has passed input checks only.
 A future authorized run needs a verified local factory, frozen prompt,
 rechecked training batches, live host measurements, a persistent failure
 log and a decision about full-model training settings. The review remains

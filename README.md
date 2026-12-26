@@ -39,7 +39,9 @@ an interrupted update and an exact adapter reload. A separate live
 memory check stopped below the proposed 10 GiB starting target.
 For a [possible comparison using Probe](docs/EXPLORATORY_COMPARISON.md),
 we verified 32 training examples and 24 previously screened practice
-problems with no overlap. Qwen3-4B fine-tuning remains disabled.
+problems with no overlap. The [exploratory adapter launcher](docs/ADAPTER_TRIAL.md)
+reproduced the training examples and teacher masks on CPU. Qwen3-4B
+updates remain disabled.
 
 | Arm | Shared 4-bit Qwen3-4B | Specialized system prompt |
 | --- | --- | --- |

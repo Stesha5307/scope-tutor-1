@@ -193,15 +193,17 @@ The controller passed simulated stop tests. Live memory readings blocked
 entry. A [small Qwen3 rehearsal](docs/QWEN_LOOP.md) connected the
 driver to a two-layer random model. The injected stop and final reload
 passed in one invocation. A repeat across fresh processes is outstanding.
-The verified 4B factory, frozen prompt and authorized real pilot remain
-open. Use the [pilot protocol](docs/RESOURCE_PILOT_PLAN.md) and record
+The 4B factory still needs verification during an authorized update.
+The prompt freeze remains open. Use the [pilot protocol](docs/RESOURCE_PILOT_PLAN.md) and record
 any revisions before starting. Do not use this deliberately length-ordered
 workload for model selection or general throughput estimates.
 
 For a separate [exploratory comparison](docs/EXPLORATORY_COMPARISON.md),
 we checked inputs for the same provisional Probe prompt with and without
 an adapter. This uses 32 training groups and 24 previously examined
-practice groups. No adapter has been fitted. These familiar problems
+practice groups. The [separate launcher](docs/ADAPTER_TRIAL.md) verified
+the conversion files, tensor layout and training input digests on CPU.
+No adapter has been fitted. These familiar problems
 cannot establish generalization or inform checkpoint selection.
 
 - Expand training examples under the [teacher-only contract](training/README.md).

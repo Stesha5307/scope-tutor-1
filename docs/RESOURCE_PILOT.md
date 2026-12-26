@@ -64,7 +64,8 @@ state, changed frozen weights and reload errors.
 The [controller](../training/pilot_guard.py) checks resources between
 operations. It cannot interrupt an allocation already in progress. The
 [driver rehearsal](QWEN_LOOP.md) later tested a disposable transformer
-with simulated host readings. There is no Qwen3-4B training launcher.
+with simulated host readings. The subsequent [Probe launcher](ADAPTER_TRIAL.md)
+has passed CPU checks and remains disabled for updates.
 The full model's training throughput and peak remain unmeasured.
 
 ## Repeat locally
@@ -88,6 +89,6 @@ was shared with the two-layer fixture.
 
 Before real updates, finish the paused prompt review and freeze B, repeat
 the workload and mask checks with that prompt, and decide the training
-policy. Connect the verified local 4B factory, live counters and a
-persistent failure log. Obtain authorization for the bounded pilot and take
+policy. Recheck the local 4B factory, live counters and persistent
+failure log. Obtain authorization for the bounded pilot and take
 fresh readings immediately before loading. Keep the holdout closed.
