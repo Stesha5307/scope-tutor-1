@@ -8,6 +8,7 @@ from tempfile import TemporaryDirectory
 
 from scripts import division_check as plan
 from scripts import score_division as score
+from scripts.division_sensitivity import bare_check
 from scripts.mathdial import digest, encode, key
 
 
@@ -60,6 +61,16 @@ class Division(unittest.TestCase):
         self.assertEqual(set(a.values()), set(b.values()))
         self.assertTrue(all(set(item) == {"id", "attempt", "reply"} for item in first))
         self.assertTrue(all(set(item) == {"id", "attempt", "reply", "problem"} for item in second))
+
+    def test_post_hoc_check_is_specific_to_the_phrase_and_number(self):
+        setting = (48, 8, "books", "shelf", "shelves")
+        question = "What does the quotient 6 represent in this context?"
+        self.assertTrue(bare_check(question, setting))
+        self.assertTrue(bare_check(question.replace("quotient", "result"), setting))
+        self.assertFalse(bare_check(question.replace("6", "7"), setting))
+        self.assertFalse(bare_check("What does the divisor mean?", setting))
+        for noun in ("book", "books", "shelf", "shelves"):
+            self.assertFalse(bare_check(f"Consider the {noun}. " + question, setting))
 
     def test_tampered_or_missing_generations(self):
         first = self.rows[0]

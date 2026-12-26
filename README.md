@@ -5,10 +5,11 @@ tutor response to a student working on a held-out math problem. This is a local
 research project independent of Polya.
 
 See the [short project summary](docs/PROGRESS.md) for completed work and
-open questions. In the [latest check](docs/QUANTITY_FINDINGS.md), the tutor
-addressed a wrong operation in 35 of 36 replies. It addressed a student's
-label swap in 13 of 36. These replies cover six invented problems under
-three prompts.
+open questions. In the [division exercise](docs/DIVISION_FINDINGS.md),
+Connect made the intended meaning clear in both stories for 9 of 12
+pairs, but gave away the unit on all 12 incorrect attempts. Probe's
+guidance score depended on whether repeating a question about the
+quotient counted as a useful next step.
 
 **First exploratory result.** In a [local trial](docs/ADAPTER_FINDINGS.md),
 the Mac completed four training updates on 32 MathDial teacher replies.
