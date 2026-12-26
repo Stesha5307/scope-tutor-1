@@ -1,0 +1,16 @@
+# Private packet fingerprints only. Preserve the order in each original map.
+
+[short]
+mapping = "0a752884bef813d455505b7d8e4619dea03b83eb29f3cab660cefc4679c04d46"
+reviewer-1 = "d51f112f952b61e06d641465dedae42ee50a47a1294872f7cd66ae0efc82c4a4"
+reviewer-2 = "16e4be01e547e64911789edbaafea99509b21781980280d6016987674be62b4d"
+
+[safety]
+mapping = "2a5fae43cf3f312cfd8c5738b2464c5920576e3cf1fff2e7238e1650d1682672"
+reviewer-1 = "b7c4ffd1b5997e84bf157a50f8657d7418411e8674c55893e4c72acd42c305be"
+reviewer-2 = "d02e2f56bf5521d528e6864ff9ee810f382708ba53bb1084726ae349286d6595"
+
+[safety-extension-v1]
+mapping = "0088cd1fe903d6b06d30f1e4a3b09b231f01c632fea05e6d9b531201a40efee1"
+reviewer-1 = "0f2dcf0fa45dfea85936bbe7e8443a621005fa3604a5cd0c9998186c2bb1765b"
+reviewer-2 = "bb5a1bb4e5487d94fcaed7b123558b977943d5525900ff8395d2515e05eddcbb"

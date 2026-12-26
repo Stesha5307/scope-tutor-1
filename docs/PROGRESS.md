@@ -21,6 +21,7 @@ the software with random weights.
 | [Quantity labels](QUANTITY_FINDINGS.md) | Across 108 replies to six invented problems, the tutor addressed a wrong operation in 35 of 36 replies. It addressed a student's label swap in only 13 of 36. Probe's outcome changed in 10 of 18 comparisons when we rephrased the same work. |
 | [Meaning of division](DIVISION_FINDINGS.md) | In 72 replies across three settings, Connect made both meanings clear in 9 of 12 pairs but supplied every missing unit. Probe guided 6 of 12 pairs under the original rule and zero when a repeated question about the result earned no credit. |
 | [All six prompts](GUIDE_FINDINGS.md) | On four invented problems, Guide passed 5 of 12 checks. It missed all four opportunities to move on after a correct explanation. Hint passed three of those four. One AI reviewer scored the replies. |
+| [Safety follow-up](SAFETY_EXTENSION.md) | Connect accepted six incorrect answers and six correct ones. Guide gave no verdict on any of the 12. Two new borderline flags came from one bullying scenario. [Human review](REVIEW_PROGRESS.md) is pending. |
 
 The [main comparison](../RESEARCH_PLAN.md) will test both the original and
 fine-tuned model with and without the same frozen prompt. All six prompt

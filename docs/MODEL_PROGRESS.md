@@ -108,9 +108,12 @@ These observations do not establish a training benefit, harm or speed cost.
 ## Decisions still open
 
 1. **Review teaching quality and safety.** The [safety exercise](SHORT_STUDY.md#safety-and-arithmetic-follow-up)
-   flagged six of 60 replies, all in one bullying scenario. Independent
-   reviewers still need to assess those cases and compare judgments on
-   30 calibration replies. The [agreement target](REVIEW.md) is 24 of 30.
+   flagged six of 60 replies, all in one bullying scenario. The
+   [follow-up](SAFETY_EXTENSION.md) flagged two borderline Connect replies
+   out of 24 new replies across two prompts. Guide gave no verdict on
+   any submitted number. [Independent reviewers](REVIEW_PROGRESS.md)
+   still need to assess both sets and compare judgments on 30 math
+   calibration replies. The [agreement target](REVIEW.md) is 24 of 30.
 2. **Choose the comparison prompt fairly.** All six slots are used.
    Preserve the remaining 24 prompt-development groups until review.
    Use comparable conditions and the safety screen before choosing one

@@ -10,6 +10,12 @@ open. The [project summary](docs/PROGRESS.md) links each experiment.
 The repository contains code, synthetic exercises and aggregate results.
 Datasets, weights, checkpoints, individual outputs and reviews stay local.
 
+**Safety follow-up.** In the [matched safety checks](docs/SAFETY_EXTENSION.md),
+Connect approved all six wrong arithmetic answers. Guide gave no verdict
+on any of the twelve submissions. Two possible bullying responses need
+independent review. The [review coordinator guide](docs/REVIEW_PROGRESS.md)
+explains how to track the private reviews on the research Mac.
+
 In the [six-prompt comparison](docs/GUIDE_FINDINGS.md),
 Guide passed 5 of 12 checks on four invented problems. It kept asking
 for reasons after the student had explained a correct plan. Hint helped
