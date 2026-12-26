@@ -4,6 +4,11 @@ HQScope is testing whether fine-tuning Qwen3-4B on MathDial improves the next
 tutor response to a student working on a held-out math problem. This is a local
 research project independent of Polya.
 
+See the [short project summary](docs/PROGRESS.md) for completed work and
+open questions. The [quantity check](docs/QUANTITY_PLAN.md) tests whether
+the tutor changes its next question when a student swaps two quantities,
+chooses the wrong operation or already has a valid plan.
+
 **First exploratory result.** In a [local trial](docs/ADAPTER_FINDINGS.md),
 the Mac completed four training updates on 32 MathDial teacher replies.
 On 24 familiar practice problems, the prompt alone passed 6 and the same

@@ -1,0 +1,23 @@
+# Scope Tutor-1 in brief
+
+**26 December 2026 · HQScope**
+
+Does a small model become a better math tutor after learning from teacher
+dialogues than it does with a strong prompt alone? The answer is still open.
+
+| Work completed | What we learned |
+| --- | --- |
+| [Local setup](ENVIRONMENT.md) | We verified Apple MLX on an M5 Pro Mac with 24 GiB of memory. Qwen3-4B runs locally in 4-bit form. We pinned the software, model and MathDial revisions and [checked the licenses](SOURCES.md). |
+| [Data preparation](DATA.md) | We grouped 2,222 dialogues into 1,031 problems. The split assigns 722 groups to training, 78 to prompt design, 77 to checkpoint selection and 154 to the sealed final test. Two builds matched. |
+| [Prompt development](SHORT_STUDY.md) | We tried five tutoring prompts across several exercises. On 20 fresh practice problems, Hint, Diagnose and Probe each passed six times. The model without a tutoring prompt gave away every answer. Independent grading and review of six safety flags remain open. |
+| [Step-by-step checks](PROMPT_COMPARISON.md) | No prompt passed all three stages of a scripted problem. In a [separate exercise](REASONING_FINDINGS.md), Probe identified both mistakes in 8 of 12 pairs but gave both learners useful guidance without approval or disclosure in only two pairs. |
+| [Training preparation](TEACHER_TARGETS.md) | We checked 9,997 teacher replies and verified that only the intended teacher words contribute to training. A 512-token limit excludes many later turns. We tested the optimizer, memory stops and adapter reload. |
+| [First small training trial](ADAPTER_FINDINGS.md) | Four updates on 32 teacher replies left the base weights unchanged. On 24 familiar problems, Probe alone passed 6 times and Probe with the adapter passed 5 times. Nineteen replies matched word for word. |
+| [Second look at the scores](APPROVAL_FINDINGS.md) | Neither tutor checked the first error on 15 of 24 problems. The same AI reviewer found the same false approvals but changed two pass decisions per tutor. We need independent review before drawing firm conclusions. |
+
+The [main comparison](../RESEARCH_PLAN.md) will test both the original and
+fine-tuned model with and without the same frozen prompt. Prompt selection
+is open. The small adapter is excluded. The [Polya benchmark](EXTERNAL_BENCHMARK.md)
+contains invented inputs only and has made no Polya calls. Private GitHub
+holds the code and aggregate reports. Data, weights and individual reviews
+stay on the Mac.
