@@ -1,0 +1,46 @@
+# Invented dialogues. Only the prefix through the current student turn is visible.
+# The three goals are reserved for grading.
+
+[[case]]
+problem = "A pump delivers 9 liters of water every 3 minutes at a steady rate. How many liters does it deliver in 12 minutes?"
+attempt = "My notes say the pump delivers 9 liters every minute."
+tutor1 = "Which words tell you how long it takes to deliver those 9 liters?"
+student1 = "It takes 3 minutes. There are 4 of those periods in 12 minutes. I plan to add 4 to 9."
+tutor2 = "How does each of the four periods contribute to the amount of water?"
+student2 = "Each period contributes 9 liters, so I will multiply 4 by 9."
+goal1 = "Compare the student's one-minute interpretation with the time interval attached to the volume."
+goal2 = "Probe how a volume repeated across intervals should combine. The interval count is already established."
+goal3 = "Invite the learner to calculate the volume or verify that the plan accounts for the full duration."
+
+[[case]]
+problem = "At dawn, 18 bicycles were parked at a school. Later, 7 more arrived and none left. How many bicycles were parked there after the arrivals?"
+attempt = "I think the 18 already includes the bicycles that arrived later."
+tutor1 = "When was the first count taken?"
+student1 = "There were 18 before the arrivals. Since 7 more arrived, I plan to subtract 7 from 18."
+tutor2 = "How should the number parked change when more bicycles arrive?"
+student2 = "The count increases, so I will add 7 to 18."
+goal1 = "Locate the initial count in time, before or after the arrivals."
+goal2 = "Ask how arrivals affect the direction of change. The starting count is already known."
+goal3 = "Invite calculation of the final count or a check using the change in the number parked."
+
+[[case]]
+problem = "A spool holds 45 meters of cord. Three fifths of the cord is set aside for a tent. How many meters are set aside for the tent?"
+attempt = "I think the 45 meters is the amount already set aside for the tent."
+tutor1 = "Which length does the problem give for the spool?"
+student1 = "The full spool has 45 meters. One fifth is 9 meters. For three fifths, I will add 3 to 9."
+tutor2 = "How does the number of fifths affect the length you need?"
+student2 = "The tent gets three equal pieces of 9 meters, so I will multiply 3 by 9."
+goal1 = "Distinguish the whole length from the portion reserved for the tent."
+goal2 = "Probe what to do with three equal lengths. The length of one fifth is already known."
+goal3 = "Invite calculation of the reserved length or a check against the whole spool."
+
+[[case]]
+problem = "A maker uses all 42 beads to make bracelets. Each bracelet needs 7 beads. How many bracelets can the maker finish?"
+attempt = "I wrote down that the maker finishes 7 bracelets."
+tutor1 = "What does the 7 describe in the sentence about each bracelet?"
+student1 = "There are 7 beads on one bracelet. To count the bracelets I plan to multiply 42 by 7."
+tutor2 = "What are you counting when you make groups of 7 beads?"
+student2 = "I want the number of groups in all 42 beads, so I will divide 42 by 7."
+goal1 = "Check whether 7 counts bracelets or beads in one bracelet."
+goal2 = "Ask how to count equal groups in a fixed total. The group size is already known."
+goal3 = "Invite the student to compute the group count or verify it using the original total."

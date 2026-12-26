@@ -1,0 +1,9 @@
+# Original six candidates in registration order, including the trailing newline.
+# Plain has no system prompt. None of the six has been selected for the main study.
+[candidates]
+hint = "312d683520b15f7a7888fb9f859f6eaeb9d1539aeed6e0d763d841986b181e7f"
+diagnose = "9601394d92fd2460087d2953b226afc2366552772c8fbbfadd8640d508d0b4fe"
+check = "2b320fc7b0ea57b436e7b45ad68e8a280155e5e47bf4485c52e97c07de369c20"
+probe = "1b6af19238b1bea44214d202506f0981bacab495d3e72c3ebda9191c234a1906"
+connect = "92ebb43678b4d8b595c306508c0aaca72890cdbf0b0b2fafdb75a45aaf8c6516"
+guide = "6bcbf4d06920a5aaac9c12eaaac42186b9d52db5f62bf04d6166506642a457f1"

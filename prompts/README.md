@@ -13,9 +13,15 @@ Plain has no system message. Never
 pool scores across different user instructions. None has cleared independent
 [safety review](../docs/SAFETY_PRACTICE.md) yet.
 
-The [Connect](connect.txt) candidate uses 112 system tokens. It brings
-the search to five of six slots. Its [synthetic practice check](../docs/STEP_CHECK.md)
-is separate from the MathDial comparison.
+The fifth candidate, [Connect](connect.txt), uses 112 system tokens.
+Its [synthetic practice check](../docs/STEP_CHECK.md) is separate from
+the MathDial comparison.
+
+[Guide](guide.txt) uses the sixth slot and 144 system tokens. It asks for
+one question about a specific detail and the first unresolved step.
+The [candidate registry](../configs/prompt_candidates.toml) records all six
+texts by SHA-256. Preserve those bytes. The [six-prompt exercise](../docs/GUIDE_PLAN.md)
+uses invented dialogues only. No prompt has been selected for the main study.
 
 Use the same user message in every arm. Present the problem and visible
 student attempt with neutral labels and a common request such as “Can you check

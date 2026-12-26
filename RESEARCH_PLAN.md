@@ -95,7 +95,7 @@ Verified the real checkpoint and local conversion. Audited 30 practice cases
 and generated replies for 24 eligible problems under all three conditions.
 See [the pilot record](docs/PROMPT_PILOT.md). On 20 fresh eligible groups,
 five conditions produced 100 complete [short replies](docs/SHORT_STUDY.md).
-Five of six candidate slots have been used. Twenty-four prompt-development
+All six [candidate slots](configs/prompt_candidates.toml) have been used. Twenty-four prompt-development
 groups remain unscreened. Preserve them until calibration and safety review
 inform the remaining development plan. Human calibration is incomplete.
 Record prior exposure to study results and leave missing ratings blank. The fifth
@@ -114,9 +114,11 @@ for the submitted number.
 In [12 paired reasoning problems](docs/REASONING_FINDINGS.md) with the
 same wrong answer, Probe focused on both students' respective mistakes
 in eight pairs. Only two pairs also met the stricter guidance criteria.
-No prompt isolated the copied numerator in any fraction pair. Check
-sensitivity to wording on invented examples before using the sixth slot.
-Retain all earlier candidates. No prompt is eligible for a freeze yet.
+No prompt isolated the copied numerator in any fraction pair.
+[Wording](docs/QUANTITY_FINDINGS.md) and [division](docs/DIVISION_FINDINGS.md)
+checks preceded the sixth candidate, [Guide](prompts/guide.txt).
+The [six-prompt comparison](docs/GUIDE_PLAN.md) uses scripted histories.
+Retain all candidates. No prompt is eligible for a freeze yet.
 
 Use [independent review](docs/REVIEW.md) on the short replies. Retain the
 earlier long-reply packets separately. A two-sentence request limits the
