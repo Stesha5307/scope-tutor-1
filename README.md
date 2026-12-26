@@ -5,7 +5,13 @@ tutor response to a student working on a held-out math problem. This is a local
 research project independent of Polya.
 
 See the [short project summary](docs/PROGRESS.md) for completed work and
-open questions. In the [division exercise](docs/DIVISION_FINDINGS.md),
+open questions. In the [six-prompt comparison](docs/GUIDE_FINDINGS.md),
+Guide passed 5 of 12 checks on four invented problems. It kept asking
+for reasons after the student had explained a correct plan. Hint helped
+at that point on three of four problems. One AI reviewer graded the
+replies. All six prompt slots are used. Selection remains open.
+
+In the [division exercise](docs/DIVISION_FINDINGS.md),
 Connect made the intended meaning clear in both stories for 9 of 12
 pairs, but gave away the unit on all 12 incorrect attempts. Probe's
 guidance score depended on whether repeating a question about the
@@ -38,7 +44,7 @@ When [two different mistakes led to the same answer](docs/REASONING_FINDINGS.md)
 Probe focused on the appropriate issue for both students in 8 of 12 pairs.
 Only two pairs also got a useful next step on both sides without giving
 away an answer or endorsing wrong work.
-Prompt selection remains open. The 154-group holdout from the
+The 154-group holdout from the
 [MathDial split](docs/DATA.md) remains sealed.
 
 **Training preparation.** [Teacher-only scoring checks](docs/TEACHER_TARGETS.md)
