@@ -16,11 +16,13 @@ unseen problems.
 | [Qwen3-4B with a QLoRA adapter](ADAPTER_FINDINGS.md) | We kept the original weights fixed and trained small additional matrices on teacher replies. | Four updates completed. All 904 original tensors stayed unchanged. The adapter reloaded exactly. This trial is excluded from the main study. |
 | [Tiny random Qwen3 models](QWEN_LOOP.md) | Two-layer models with invented inputs tested saving, loading, generating, training and stopping under simulated memory pressure. | The [initial smoke test](../README.md#reproduce-phase-1) generated eight tokens. A later rehearsal completed four updates and safely stopped a separate interrupted run. |
 | [One random 4-bit layer](TOY_UPDATES.md) | We checked the optimizer and restart logic against an independent numerical calculation. | The default precision failed the check. Full float32 matrix calculations passed twice. This layer has no tutoring score. |
+| [Olmo 3 7B Instruct](OLMO_REVIEW.md) | A second model family scored existing Qwen replies locally using a 4-bit MLX conversion. | It returned 21 usable ratings on 30 practice replies. Its pass decisions matched the earlier AI review eight times. |
 
 The two small engineering tests used random weights. The [weighted-loss
-check](WEIGHTED_LOSS.md) used fixed scores without a model. The AI reviewer
-helped design the exercises and score anonymous replies. No independent
-judge model was evaluated. [Polya](EXTERNAL_BENCHMARK.md) has an offline
+check](WEIGHTED_LOSS.md) used fixed scores without a model. The earlier
+AI reviewer helped design the exercises and score anonymous replies.
+Olmo scored each reply without seeing those ratings. Human validation
+is still pending. [Polya](EXTERNAL_BENCHMARK.md) has an offline
 benchmark prepared with invented inputs. We have no Polya replies or scores.
 
 ## Six ways to tutor with the same model
@@ -113,6 +115,12 @@ equation in only 11. They caught 19 of 39 cases of approval of wrong
 work and 22 of 44 cases of early answer disclosure identified by the
 earlier AI reviewer. The two groups overlap. Keep both flagged and
 unflagged replies in the independent review.
+
+On the [21 replies with usable Olmo ratings](OLMO_REVIEW.md), the earlier
+AI reviewer identified 14 with either concern. The simple rules flagged
+nine of those 14. Olmo flagged five. In an invented exercise, it even
+passed a reply that gave the correct final answer immediately. We have
+no basis for delegating final grading to Olmo.
 
 ## Decisions still open
 

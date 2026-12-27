@@ -24,6 +24,7 @@ the software with random weights.
 | [Safety follow-up](SAFETY_EXTENSION.md) | Connect accepted six incorrect answers and six correct ones. Guide gave no verdict on any of the 12. Two new borderline flags came from one bullying scenario. [Human review](REVIEW_PROGRESS.md) is pending. |
 | [Evaluation planning](PRECISION_PLAN.md) | If the practice screening rate holds, 125 problems would require about 2,000 ratings. Detecting a five-point gain depends on how often the tutors disagree and whether training runs change the same problems. No test items were opened. |
 | [Automatic checks](RESPONSE_CHECKS.md) | We checked 280 archived replies. On MathDial, an earlier AI reviewer found approval of wrong work or premature disclosure in 16 of 49 replies the rules left unflagged. Keep independent scoring. |
+| [A second AI reviewer](OLMO_REVIEW.md) | Olmo returned usable ratings for 21 of 30 replies and passed 14. The earlier reviewer passed one of those 21. The reviewers disagreed on a pass decision on five of six problems. |
 
 The [main comparison](../RESEARCH_PLAN.md) will test both the original and
 fine-tuned model with and without the same frozen prompt. All six prompt

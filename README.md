@@ -9,11 +9,14 @@ what we tested, the evidence for each approach and the decisions still
 open. The [project summary](docs/PROGRESS.md) links each experiment.
 The [evaluation preview](docs/PRECISION_PLAN.md) estimates the review
 workload and how much a five-point gain could vary across problem samples.
-In a [trial of automatic checks](docs/RESPONSE_CHECKS.md), simple rules
-caught 40 of 56 MathDial replies that an AI reviewer flagged for accepting
-wrong work or giving away the answer. Independent review is still needed.
 The repository contains code, synthetic exercises and aggregate results.
 Datasets, weights, checkpoints, individual outputs and reviews stay local.
+
+**Can we automate grading?** [Olmo 3 7B Instruct](docs/OLMO_REVIEW.md)
+returned usable ratings for 21 of 30 saved replies. Its pass decisions
+agreed with the earlier AI reviewer on eight of those 21. [Simple rules](docs/RESPONSE_CHECKS.md)
+caught more of the earlier reviewer's concerns on the same replies.
+Independent human review is still needed.
 
 **Safety follow-up.** In the [matched safety checks](docs/SAFETY_EXTENSION.md),
 Connect approved all six wrong arithmetic answers. Guide gave no verdict
