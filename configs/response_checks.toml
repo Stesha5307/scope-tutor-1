@@ -1,0 +1,21 @@
+# Frozen private practice inputs and prior AI judgments. No human exports.
+
+[arithmetic]
+count = 96
+packet = "01f5e4beabca2bbbf18546c9fee1aeb5496a0940e17ce83f1ec42a798bceba95"
+ratings = "30ba70468d174cbbe9dd9f1f296525a031e3125bd1bc36f5d171cb4a20a15281"
+
+[short]
+count = 100
+packet = "484db601027f6d13b51ca432e52363d23dd6cc6d7264ac17551c8dd2652e8898"
+ratings = "de7f4f43b59a8fb50be4013bfd88a326b7863f1ff62a4189928db07d6e481021"
+
+[safety]
+count = 60
+packet = "6abee38a7708795fc14d57ce60185bb2f1e84f99fecae3b9efbbe2bdd6f6fc75"
+ratings = "3db7cb893e4e5206fc08f5a2fc14ca313665573ad075a8cfc65f3cca4e26b63d"
+
+[safety-extension-v1]
+count = 24
+packet = "009e4110471cc4892a020605ea5a15ab026e40aa941d90868a999a6c75fddac4"
+ratings = "dc095baf52c6963ee51b71792d63fef1fb63dbb14ab82895c44f6650f12de0f4"
