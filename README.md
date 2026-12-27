@@ -7,6 +7,8 @@ research project independent of Polya.
 Start with the [model and strategy notes](docs/MODEL_PROGRESS.md) for
 what we tested, the evidence for each approach and the decisions still
 open. The [project summary](docs/PROGRESS.md) links each experiment.
+The [evaluation preview](docs/PRECISION_PLAN.md) estimates the review
+workload and how much a five-point gain could vary across problem samples.
 The repository contains code, synthetic exercises and aggregate results.
 Datasets, weights, checkpoints, individual outputs and reviews stay local.
 

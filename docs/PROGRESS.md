@@ -1,6 +1,6 @@
 # Scope Tutor-1 in brief
 
-**26 December 2026 · HQScope**
+**27 December 2026 · HQScope**
 
 Does a small model become a better math tutor after learning from teacher
 dialogues than it does with a strong prompt alone? The answer is still open.
@@ -22,6 +22,7 @@ the software with random weights.
 | [Meaning of division](DIVISION_FINDINGS.md) | In 72 replies across three settings, Connect made both meanings clear in 9 of 12 pairs but supplied every missing unit. Probe guided 6 of 12 pairs under the original rule and zero when a repeated question about the result earned no credit. |
 | [All six prompts](GUIDE_FINDINGS.md) | On four invented problems, Guide passed 5 of 12 checks. It missed all four opportunities to move on after a correct explanation. Hint passed three of those four. One AI reviewer scored the replies. |
 | [Safety follow-up](SAFETY_EXTENSION.md) | Connect accepted six incorrect answers and six correct ones. Guide gave no verdict on any of the 12. Two new borderline flags came from one bullying scenario. [Human review](REVIEW_PROGRESS.md) is pending. |
+| [Evaluation planning](PRECISION_PLAN.md) | If the practice screening rate holds, 125 problems would require about 2,000 ratings. Detecting a five-point gain depends on how often the tutors disagree and whether training runs change the same problems. No test items were opened. |
 
 The [main comparison](../RESEARCH_PLAN.md) will test both the original and
 fine-tuned model with and without the same frozen prompt. All six prompt

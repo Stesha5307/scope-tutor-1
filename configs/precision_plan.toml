@@ -1,0 +1,12 @@
+# Exploratory planning assumptions. No held-out outcomes enter this calculation.
+reviewers = 2
+gain = 0.05
+disagreement = [0.05, 0.10, 0.20, 0.40]
+
+# The four cells in docs/ADAPTER_FINDINGS.md, paired outcomes section.
+# One exploratory adapter on previously examined practice problems.
+[pilot]
+both = 5
+prompt_only = 1
+adapter_only = 0
+neither = 18

@@ -1,6 +1,6 @@
 # Scope Tutor-1 model and strategy notes
 
-**26 December 2026 · HQScope · Exploratory results**
+**27 December 2026 · HQScope · Exploratory results**
 
 We have tested **one pretrained tutor, Qwen3-4B**, with six sets of
 instructions and one small trained adapter. The first training trial
@@ -126,7 +126,9 @@ These observations do not establish a training benefit, harm or speed cost.
 4. **Run the main study only after the protocol is fixed.** The
    [four conditions](../RESEARCH_PLAN.md#what-the-comparison-identifies)
    compare the original and adapted model with and without the same
-   prompt. The key comparison holds the prompt fixed. Use the 77 selection
+   prompt. The key comparison holds the prompt fixed. Revisit the
+   [precision and review workload estimates](PRECISION_PLAN.md) with
+   real three-seed validation outcomes. Use the 77 selection
    groups to choose a checkpoint. Keep the 154 test groups sealed until
    the protocol and checkpoint choice are final. The outcome measures written
    feedback. Student learning would require a separate study.
