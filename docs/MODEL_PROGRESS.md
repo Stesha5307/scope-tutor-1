@@ -105,6 +105,15 @@ The [M5 Pro Mac](ENVIRONMENT.md) had 24 GiB of unified memory. Training
 peaked at 3.50 GiB of MLX allocation. Timing was sensitive to machine load.
 These observations do not establish a training benefit, harm or speed cost.
 
+## Can we automate the review?
+
+We tested [arithmetic and language rules](RESPONSE_CHECKS.md) on 280
+saved replies. In the 100 MathDial replies, the rules could check an
+equation in only 11. They caught 19 of 39 cases of approval of wrong
+work and 22 of 44 cases of early answer disclosure identified by the
+earlier AI reviewer. The two groups overlap. Keep both flagged and
+unflagged replies in the independent review.
+
 ## Decisions still open
 
 1. **Review teaching quality and safety.** The [safety exercise](SHORT_STUDY.md#safety-and-arithmetic-follow-up)

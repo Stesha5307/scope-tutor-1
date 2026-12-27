@@ -9,6 +9,9 @@ what we tested, the evidence for each approach and the decisions still
 open. The [project summary](docs/PROGRESS.md) links each experiment.
 The [evaluation preview](docs/PRECISION_PLAN.md) estimates the review
 workload and how much a five-point gain could vary across problem samples.
+In a [trial of automatic checks](docs/RESPONSE_CHECKS.md), simple rules
+caught 40 of 56 MathDial replies that an AI reviewer flagged for accepting
+wrong work or giving away the answer. Independent review is still needed.
 The repository contains code, synthetic exercises and aggregate results.
 Datasets, weights, checkpoints, individual outputs and reviews stay local.
 
