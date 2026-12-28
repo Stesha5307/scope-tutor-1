@@ -1,6 +1,6 @@
 # Scope Tutor-1 model and strategy notes
 
-**27 December 2026 · HQScope · Exploratory results**
+**28 December 2026 · HQScope · Exploratory results**
 
 We have tested **one pretrained tutor, Qwen3-4B**, with six sets of
 instructions and one small trained adapter. The first training trial
@@ -121,6 +121,48 @@ AI reviewer identified 14 with either concern. The simple rules flagged
 nine of those 14. Olmo flagged five. In an invented exercise, it even
 passed a reply that gave the correct final answer immediately. We have
 no basis for delegating final grading to Olmo.
+
+We could reduce repetition for each independent reviewer. The [trial
+had 29 distinct exchanges across 48 replies](PRECISION_PLAN.md).
+Before the main study, consider showing each reviewer a duplicate once
+only when the problem, student work, reference, tutor reply and scoring
+conditions are identical. Keep the reviewer blind to duplicates and
+retain every condition and seed in the analysis. This proposal leaves
+the current calibration and safety reviews unchanged.
+
+## How could we help a learner take the next step?
+
+Two learners can get the same wrong answer for different reasons. Given
+two prewritten questions, Qwen favored the one about the [miscopied
+quantity](NEXT_QUESTION.md) in both wordings on 41 of 48 attempts. A
+program matching numbers in order solved all 48 by construction. With
+[identical numbers and a wrong operation](EVENT_QUESTIONS.md), Probe
+favored Friday 58 times in 64 decisions. The adapter did so 56 times.
+Friday was always the later day and appeared second in the story.
+
+**Proposed experiment, separate from the four study conditions.** Compare
+Qwen alone, a rule with fixed questions, and Qwen with the same rule.
+Have the rule check arithmetic and match explicitly labeled quantities
+when possible. Let Qwen ask about the first verified gap. When more than
+one explanation fits, ask the learner what a number means. Offer a
+diagram if they are stuck. Once they explain how the parts fit, invite
+them to calculate.
+
+Use fresh invented stories about two people making deliveries. Vary who
+arrived first, who appears first in the story and who appears first in
+the notes independently. Include two different mistakes with the same
+answer, correct work and work missing a label. Score the next action
+against a key written in advance. A story passes only if the question
+tracks both mistakes through every reordering, the tutor asks for the
+missing label and it lets a correct learner move on. Advance the combined
+approach only if it passes more whole stories than each baseline without
+more false corrections or disclosures. If the fixed questions do as
+well, keep the simpler approach for those cases.
+
+These checks measure decisions. To test learning later, compare whether
+students correct the step after a hint and then solve a new problem
+with the same structure unaided. Report the two outcomes separately.
+No learner study has run.
 
 ## Decisions still open
 

@@ -4,11 +4,28 @@ import math
 import re
 import unittest
 from collections import Counter
+from unittest.mock import Mock, patch
 
-from scripts.event_questions import challenges, numbers, summarize
+from scripts.event_questions import challenges, numbers, score_serial, summarize
 
 
 class EventQuestions(unittest.TestCase):
+    def test_serial_order_and_stops(self):
+        def single(model, group, pad, *, audit):
+            self.assertEqual(len(group), 1)
+            self.assertTrue(audit)
+            return [group, []]
+
+        with patch("scripts.event_questions.score", side_effect=single) as score:
+            check = Mock()
+            result = score_serial(None, range(4), 0, audit=True, monitor=check)
+            self.assertEqual(result, [[0, 1], [2, 3]])
+            self.assertEqual(check.call_count, 4)
+            score.reset_mock()
+            with self.assertRaises(RuntimeError):
+                score_serial(None, range(4), 0, audit=True, monitor=Mock(side_effect=RuntimeError))
+            self.assertEqual(score.call_count, 1)
+
     def test_event_semantics_and_identical_numerals(self):
         rows = list(challenges())
         self.assertEqual(len(rows), 32)

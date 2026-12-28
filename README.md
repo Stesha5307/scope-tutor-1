@@ -12,6 +12,15 @@ workload and how much a five-point gain could vary across problem samples.
 The repository contains code, synthetic exercises and aggregate results.
 Datasets, weights, checkpoints, individual outputs and reviews stay local.
 
+**Can Qwen pick the next question?** In a [copying exercise](docs/NEXT_QUESTION.md),
+both versions of Qwen picked the right quantity with both phrasings on
+41 of 48 attempts. A simple comparison solved all 48. When [every number
+matched](docs/EVENT_QUESTIONS.md), the original model favored asking
+about Friday 58 times out of 64, even though half the mistakes were on
+Monday. These checks used prewritten questions. Our [next proposed
+test](docs/MODEL_PROGRESS.md#how-could-we-help-a-learner-take-the-next-step)
+combines a math check with a single question for the learner.
+
 **Can we automate grading?** [Olmo 3 7B Instruct](docs/OLMO_REVIEW.md)
 returned usable ratings for 21 of 30 saved replies. Its pass decisions
 agreed with the earlier AI reviewer on eight of those 21. [Simple rules](docs/RESPONSE_CHECKS.md)

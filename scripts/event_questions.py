@@ -23,7 +23,10 @@ from scripts.short_study import versions
 from training.adapter_trial import verify_local_model
 from training.pilot_guard import Guard
 
-OUT = ROOT / "results/phase3/event-questions-v1"
+OUT = ROOT / "results/phase3/event-questions-v2"
+# Both identities were fixed by the four-candidate preview at ffa157c.
+INPUTS = "f103a6b1a83f8a51ea4e80f82a114edac2f6196627a82e0018b19ed42d8cd660"
+TASKS = "620bc7f2e6ea1dc4abb4e4e131395320b7f7b8cd35f76e805f5d04161c9aadcb"
 FILES = (*SOURCES, "scripts/event_questions.py", "docs/EVENT_QUESTIONS_PLAN.md")
 DAYS = ("Monday", "Friday")
 STORIES = {
@@ -94,6 +97,19 @@ def summarize(values):
                 by_topic={k: by_topic[k] for k in STORIES})
 
 
+def score_serial(model, group, pad, *, audit, monitor):
+    """Keep only one set of full vocabulary logits in memory at a time."""
+    if len(group) != 4:
+        raise ValueError("expected four continuations")
+    values = []
+    for candidate in group:
+        # The shared scorer splits its list into two slices at index two.
+        [value], [] = score(model, [candidate], pad, audit=audit)
+        values.append(value)
+        monitor()
+    return [values[:2], values[2:]]
+
+
 def run(batches, receipt):
     if (OUT / "scores.json").exists():
         raise FileExistsError("preserving earlier scores")
@@ -102,11 +118,18 @@ def run(batches, receipt):
     host = snapshot()
     import mlx.core as mx
 
-    mx.set_cache_limit(64 * 2**20)
+    mx.set_cache_limit(8 * 2**20)
     mx.reset_peak_memory()
     guard = Guard(mx.get_peak_memory)
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
     ratings, elapsed = {}, {}
+
+    def monitor():
+        mx.synchronize(mx.gpu)
+        guard.check("after_score")
+        if guard.trace[-1]["available_estimate"] < 2**30 or mx.get_peak_memory() > 6 * 2**30:
+            raise RuntimeError("inference memory stop")
+
     try:
         guard.check("entry")
         if guard.trace[-1]["available_estimate"] < 5 * 2**30:
@@ -119,11 +142,8 @@ def run(batches, receipt):
             start = perf_counter()
             ratings[arm] = {}
             for identifier, group in batches.items():
-                ratings[arm][identifier] = score(model, group, receipt["pad"], audit=not ratings[arm])
-                mx.synchronize(mx.gpu)
-                guard.check("after_score")
-                if guard.trace[-1]["available_estimate"] < 2**30 or mx.get_peak_memory() > 6 * 2**30:
-                    raise RuntimeError("inference memory stop")
+                ratings[arm][identifier] = score_serial(
+                    model, group, receipt["pad"], audit=not ratings[arm], monitor=monitor)
             elapsed[arm] = perf_counter() - start
             del model
             gc.collect()
@@ -153,7 +173,9 @@ def main():
             or len({g[0].prefix for g in groups}) != 32):
         raise ValueError("different prompt or repeated context")
     receipt = dict(sources={p: checksum(ROOT / p) for p in FILES}, trial=REPORT, prompt=PROBE,
-                   inputs=key(list(batches)), tasks=key(rows), pad=tokenizer.pad_token_id)
+                   inputs=key(list(batches)), tasks=key(rows), pad=tokenizer.pad_token_id, batch_size=1)
+    if receipt["inputs"] != INPUTS or receipt["tasks"] != TASKS:
+        raise ValueError("different events or tokens from the original preview")
     OUT.mkdir(exist_ok=True, parents=True)
     save(OUT / "preview.json", receipt)
     print(len(batches), "contexts per model. Preview SHA-256", checksum(OUT / "preview.json"))
